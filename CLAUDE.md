@@ -123,7 +123,7 @@ Targets follow the kotlinmania normalized template:
   `swiftExport`.
 
 The `kv` u128 / i128 surface uses repo-local `UInt128` / `Int128` types
-(see [Int128.kt](src/commonMain/kotlin/io/github/kotlinmania/log/kv/Int128.kt))
+(see [Int128.kt](src/common/commonMain/kotlin/io/github/kotlinmania/log/kv/Int128.kt))
 rather than `com.ionspin.kotlin:bignum`. bignum 0.3.10 declares
 `watchos_device_arm64` in its module metadata but does not publish the
 matching artifact, which made `watchosDeviceArm64` unbuildable. The
@@ -202,7 +202,7 @@ Workflow:
 
 Reference example: [/Volumes/stuff/Projects/kotlinmania/serde-kotlin/tmp/serde/serde_core/src/private/mod.rs](/Volumes/stuff/Projects/kotlinmania/serde-kotlin/tmp/serde/serde_core/src/private/mod.rs)
 re-exports `Result` from `crate::lib::result`. The Kotlin tracking file lives at
-[/Volumes/stuff/Projects/kotlinmania/serde-kotlin/src/commonMain/kotlin/io/github/kotlinmania/serde/core/private/Mod.kt](/Volumes/stuff/Projects/kotlinmania/serde-kotlin/src/commonMain/kotlin/io/github/kotlinmania/serde/core/private/Mod.kt).
+[/Volumes/stuff/Projects/kotlinmania/serde-kotlin/src/common/commonMain/kotlin/io/github/kotlinmania/serde/core/private/Mod.kt](/Volumes/stuff/Projects/kotlinmania/serde-kotlin/src/common/commonMain/kotlin/io/github/kotlinmania/serde/core/private/Mod.kt).
 A caller that previously did `import io.github.kotlinmania.serde.core.private.Result` is
 rewritten to `import kotlin.Result as Result` (or just removes the import and relies on the
 auto-imported `kotlin.Result`).
