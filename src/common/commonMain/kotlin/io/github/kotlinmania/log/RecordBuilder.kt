@@ -1,104 +1,141 @@
-// port-lint: source lib.rs
 package io.github.kotlinmania.log
 
 import io.github.kotlinmania.log.kv.Source
+import io.github.kotlinmania.log.kv.asSource
 
 /**
- * Builder for [Record].
+ * Builder for [`Record`](struct.Record.html).
+ *
+ * Typically should only be used by log library creators or for testing and "shim loggers".
+ * The `RecordBuilder` can set the different parameters of `Record` object, and returns
+ * the created object when `build` is called.
+ *
+ * # Examples
+ *
+ * ```kotlin
+ * val record = Record.builder().args(formatArgs("Error!")).level(Level.Error).target("myApp").file("server.rs").line(144u).modulePath("server").build()
+ * ```
+ *
+ * Alternatively, use [`MetadataBuilder`](struct.MetadataBuilder.html):
+ *
+ * ```kotlin
+ * val errorMetadata = MetadataBuilder.new().target("myApp").level(Level.Error).build()
+ * val record = Record.builder().metadata(errorMetadata).args(formatArgs("Error!")).line(433u).file("app.rs").modulePath("server").build()
+ * ```
  */
 public class RecordBuilder internal constructor(
     internal val record: Record,
 ) {
-    public companion object {
-        /**
-         * Construct new [RecordBuilder].
-         */
-        public fun new(): RecordBuilder =
-            RecordBuilder(
-                record =
-                    Record(
-                        args = Arguments("", emptyList()),
-                        metadata = Metadata.builder().build(),
-                        modulePath = null,
-                        file = null,
-                        line = null,
-                        keyValues = null,
-                    ),
-            )
+    /**
+     * Set [`args`](struct.Record.html#method.args).
+     */
+    public fun args(args: Arguments): RecordBuilder {
+        record.args = args
+        return this
     }
 
     /**
-     * Set args.
+     * Set [`metadata`](struct.Record.html#method.metadata). Construct a `Metadata` object with [`MetadataBuilder`](struct.MetadataBuilder.html).
      */
-    public fun args(args: Arguments): RecordBuilder = RecordBuilder(record.copy(args = args))
+    public fun metadata(metadata: Metadata): RecordBuilder {
+        record.metadata = metadata
+        return this
+    }
 
     /**
-     * Set metadata.
+     * Set [`Metadata.level`](struct.Metadata.html#method.level).
      */
-    public fun metadata(metadata: Metadata): RecordBuilder = RecordBuilder(record.copy(metadata = metadata))
+    public fun level(level: Level): RecordBuilder {
+        record.metadata = record.metadata.copy(level = level)
+        return this
+    }
 
     /**
-     * Set level.
+     * Set [`Metadata.target`](struct.Metadata.html#method.target)
      */
-    public fun level(level: Level): RecordBuilder =
-        RecordBuilder(
-            record.copy(
-                metadata =
-                    record
-                        .metadata()
-                        .toBuilder()
-                        .level(level)
-                        .build(),
-            ),
-        )
+    public fun target(target: String): RecordBuilder {
+        record.metadata = record.metadata.copy(target = target)
+        return this
+    }
 
     /**
-     * Set target.
+     * Set [`modulePath`](struct.Record.html#method.modulePath)
      */
-    public fun target(target: String): RecordBuilder =
-        RecordBuilder(
-            record.copy(
-                metadata =
-                    record
-                        .metadata()
-                        .toBuilder()
-                        .target(target)
-                        .build(),
-            ),
-        )
+    public fun modulePath(path: String?): RecordBuilder {
+        record.modulePath = path?.let(MaybeStaticStr::Borrowed)
+        return this
+    }
 
     /**
-     * Set modulePath.
+     * Set [`modulePath`](struct.Record.html#method.modulePath) to a `static` string
      */
-    public fun modulePath(path: String?): RecordBuilder = RecordBuilder(record.copy(modulePath = path))
+    public fun modulePathStatic(path: String?): RecordBuilder {
+        record.modulePath = path?.let(MaybeStaticStr::Static)
+        return this
+    }
 
     /**
-     * Set modulePath to a static string.
+     * Set [`file`](struct.Record.html#method.file)
      */
-    public fun modulePathStatic(path: String?): RecordBuilder = modulePath(path)
+    public fun file(file: String?): RecordBuilder {
+        record.file = file?.let(MaybeStaticStr::Borrowed)
+        return this
+    }
 
     /**
-     * Set file.
+     * Set [`file`](struct.Record.html#method.file) to a `static` string.
      */
-    public fun file(file: String?): RecordBuilder = RecordBuilder(record.copy(file = file))
+    public fun fileStatic(file: String?): RecordBuilder {
+        record.file = file?.let(MaybeStaticStr::Static)
+        return this
+    }
 
     /**
-     * Set file to a static string.
+     * Set [`line`](struct.Record.html#method.line)
      */
-    public fun fileStatic(file: String?): RecordBuilder = file(file)
+    public fun line(line: UInt?): RecordBuilder {
+        record.line = line
+        return this
+    }
 
     /**
-     * Set line.
+     * Set [`keyValues`](struct.Record.html#method.keyValues)
      */
-    public fun line(line: Int?): RecordBuilder = RecordBuilder(record.copy(line = line))
+    public fun keyValues(kvs: Source): RecordBuilder {
+        record.keyValues = kvs
+        return this
+    }
 
     /**
-     * Set keyValues.
+     * Invoke the builder and return a `Record`
      */
-    public fun keyValues(kvs: Source?): RecordBuilder = RecordBuilder(record.copy(keyValues = kvs))
+    public fun build(): Record = record.clone()
 
-    /**
-     * Invoke the builder and return a [Record].
-     */
-    public fun build(): Record = record
+    public companion object {
+        /**
+         * Construct new `RecordBuilder`.
+         *
+         * The default options are:
+         *
+         * - `args`: [formatArgs]
+         * - `metadata`: [MetadataBuilder.build]
+         * - `modulePath`: `null`
+         * - `file`: `null`
+         * - `line`: `null`
+         *
+         * [formatArgs]: https://doc.rust-lang.org/std/macro.format_args.html
+         * [MetadataBuilder.build]: struct.MetadataBuilder.html#method.build
+         */
+        public fun new(): RecordBuilder =
+            RecordBuilder(
+                Record(
+                    metadata = Metadata.builder().build(),
+                    args = Arguments("", emptyList()),
+                    modulePath = null,
+                    file = null,
+                    line = null,
+                    keyValues = null.asSource<Source>(),
+                ),
+            )
+    }
 }

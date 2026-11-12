@@ -1,4 +1,3 @@
-// port-lint: source lib.rs
 package io.github.kotlinmania.log
 
 import io.github.kotlinmania.serde.SerdeResult
@@ -56,11 +55,6 @@ public enum class Level(
     internal fun toUsize(): Int = discriminant
 
     /**
-     * Returns the most verbose logging level.
-     */
-    public fun max(): Level = Trace
-
-    /**
      * Converts this [Level] to the equivalent [LevelFilter].
      */
     public fun toLevelFilter(): LevelFilter = LevelFilter.fromUsize(discriminant)!!
@@ -69,13 +63,6 @@ public enum class Level(
      * Returns the string representation of the [Level].
      */
     public fun asStr(): String = LOG_LEVEL_NAMES[discriminant]
-
-    /**
-     * Iterate through all supported logging levels.
-     *
-     * The order of iteration is from more severe to less severe log messages.
-     */
-    public fun iter(): Iterator<Level> = (1..5).asSequence().map { idx -> fromUsize(idx)!! }.iterator()
 
     /**
      * Get the next-highest [Level] from this one.
@@ -107,7 +94,29 @@ public enum class Level(
             Trace -> serializer.serializeUnitVariant("Level", 4u, "TRACE")
         }
 
+    public fun eq(other: LevelFilter): Boolean = discriminant == other.discriminant
+
     public companion object : Deserialize<Level> by LevelDeserialize {
+        /**
+         * Returns the most verbose logging level.
+         */
+        public fun max(): Level = Trace
+
+        /**
+         * Iterate through all supported logging levels.
+         *
+         * The order of iteration is from more severe to less severe log messages.
+         *
+         * # Examples
+         *
+         * ```kotlin
+         * val levels = Level.iter()
+         * assertEquals(Level.Error, levels.next())
+         * assertEquals(Level.Trace, levels.asSequence().last())
+         * ```
+         */
+        public fun iter(): Iterator<Level> = (1..5).asSequence().map { idx -> fromUsize(idx)!! }.iterator()
+
         internal fun fromUsize(u: Int): Level? =
             when (u) {
                 1 -> Error
@@ -119,6 +128,9 @@ public enum class Level(
             }
 
         public fun fromStr(level: String): Result<Level> {
+            if (level.any { it.code >= 128 }) {
+                return Result.failure(ParseLevelError())
+            }
             for (idx in 1 until LOG_LEVEL_NAMES.size) {
                 if (LOG_LEVEL_NAMES[idx].equals(level, ignoreCase = true)) {
                     return Result.success(fromUsize(idx)!!)

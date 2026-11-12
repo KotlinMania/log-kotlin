@@ -1,22 +1,20 @@
-// port-lint: source lib.rs
+// port-lint: tests lib.rs
 package io.github.kotlinmania.log
 
+import io.github.kotlinmania.log.kv.Key
+import io.github.kotlinmania.log.kv.Value
+import io.github.kotlinmania.log.kv.VisitSource
+import io.github.kotlinmania.log.kv.asSource
 import io.github.kotlinmania.log.kv.get
 import io.github.kotlinmania.log.kv.toValue
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertNotEquals
+import kotlin.test.assertIs
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-/**
- * Ports of the upstream `#[cfg(test)] mod tests { ... }` block at the bottom
- * of `tmp/log/src/lib.rs`. Test method names mirror the upstream `fn test_*`
- * names rewritten in Kotlin `camelCase`. The cases inside each test mirror
- * the upstream assertions one-for-one; supplementary Kotlin-specific
- * coverage lives in [IntegrationTest], not here.
- */
 class LibTest {
     @Test
     fun testLevelFilterFromStr() {
@@ -38,15 +36,16 @@ class LibTest {
         for ((input, expected) in cases) {
             assertEquals(expected, LevelFilter.fromStr(input).getOrThrow())
         }
-        assertTrue(LevelFilter.fromStr("asdf").isFailure)
+        val error = LevelFilter.fromStr("asdf").exceptionOrNull()
+        assertIs<ParseLevelError>(error)
+        assertEquals(ParseLevelError(), error)
     }
 
     @Test
     fun testLevelFromStr() {
-        // Upstream notes: parsing "OFF" must fail because [Level] has no Off
-        // variant. Only [LevelFilter] does. Lowercase and uppercase variants
-        // of the real levels all parse successfully.
-        assertTrue(Level.fromStr("OFF").isFailure)
+        val offError = Level.fromStr("OFF").exceptionOrNull()
+        assertIs<ParseLevelError>(offError)
+        assertEquals(ParseLevelError(), offError)
         val cases =
             listOf(
                 "error" to Level.Error,
@@ -63,7 +62,9 @@ class LibTest {
         for ((input, expected) in cases) {
             assertEquals(expected, Level.fromStr(input).getOrThrow())
         }
-        assertTrue(Level.fromStr("asdf").isFailure)
+        val error = Level.fromStr("asdf").exceptionOrNull()
+        assertIs<ParseLevelError>(error)
+        assertEquals(ParseLevelError(), error)
     }
 
     @Test
@@ -95,9 +96,6 @@ class LibTest {
 
     @Test
     fun testCrossCmp() {
-        // Cross-type ordering: [Level] and [LevelFilter] share a discriminant
-        // space (Off=0, Error=1, ..., Trace=5) and Kotlin's operator extension
-        // functions on Lib.kt make these comparisons total.
         assertTrue(Level.Debug > LevelFilter.Error)
         assertTrue(LevelFilter.Warn < Level.Trace)
         assertTrue(LevelFilter.Off < Level.Error)
@@ -105,9 +103,9 @@ class LibTest {
 
     @Test
     fun testCrossEq() {
-        assertEquals(LevelFilter.Error.discriminant, Level.Error.discriminant)
-        assertNotEquals(LevelFilter.Off.discriminant, Level.Error.discriminant)
-        assertEquals(LevelFilter.Trace.discriminant, Level.Trace.discriminant)
+        assertTrue(Level.Error.eq(LevelFilter.Error))
+        assertFalse(LevelFilter.Off.eq(Level.Error))
+        assertTrue(Level.Trace.eq(LevelFilter.Trace))
     }
 
     @Test
@@ -185,27 +183,20 @@ class LibTest {
         assertEquals(errorDown, errorDown.decrementSeverity())
     }
 
+    // testStaticMaxLevelDebug requires the unported compiler feature-selection configuration.
+    // testStaticMaxLevelRelease requires the unported release override and feature-selection configuration.
+
     @Test
-    fun testStaticMaxLevel() {
-        // The upstream `test_static_max_level_debug` and
-        // `test_static_max_level_release` tests select between several Cargo
-        // `feature = "max_level_*"` / `feature = "release_max_level_*"`
-        // branches. Kotlin has no Cargo features; the Kotlin port pins
-        // [STATIC_MAX_LEVEL] to [LevelFilter.Trace] (the upstream `else`
-        // branch), and the two upstream tests collapse into a single
-        // assertion against that value.
+    fun testStaticMaxLevelDefault() {
         assertEquals(LevelFilter.Trace, STATIC_MAX_LEVEL)
     }
 
     @Test
     fun testErrorTrait() {
-        // Upstream feature-gates this on `cfg(feature = "std")` because Rust
-        // `Display` for `SetLoggerError` is provided by `std::error::Error`.
-        // Kotlin always has `Exception.message`, so the port is unconditional.
         val e = SetLoggerError()
         assertEquals(
             "attempted to set a logger after the logging system was already initialized",
-            e.message,
+            e.toString(),
         )
     }
 
@@ -247,12 +238,12 @@ class LibTest {
                 .metadata(metadata)
                 .modulePath("foo")
                 .file("bar")
-                .line(30)
+                .line(30u)
                 .build()
         assertEquals("myApp", recordTest.metadata().target())
         assertEquals("foo", recordTest.modulePath())
         assertEquals("bar", recordTest.file())
-        assertEquals(30, recordTest.line())
+        assertEquals(30u, recordTest.line())
     }
 
     @Test
@@ -267,12 +258,12 @@ class LibTest {
                 .metadata(metadata)
                 .modulePath("foo")
                 .file("bar")
-                .line(30)
+                .line(30u)
                 .build()
         assertEquals("myApp", recordTest.target())
         assertEquals("foo", recordTest.modulePath())
         assertEquals("bar", recordTest.file())
-        assertEquals(30, recordTest.line())
+        assertEquals(30u, recordTest.line())
     }
 
     @Test
@@ -283,7 +274,7 @@ class LibTest {
                 .builder()
                 .modulePath("foo")
                 .file("bar")
-                .line(30)
+                .line(30u)
                 .target(target)
                 .level(Level.Error)
                 .build()
@@ -291,21 +282,7 @@ class LibTest {
         assertEquals(Level.Error, recordTest.level())
         assertEquals("foo", recordTest.modulePath())
         assertEquals("bar", recordTest.file())
-        assertEquals(30, recordTest.line())
-    }
-
-    @Test
-    fun testForeignImpl() {
-        // Upstream `test_foreign_impl` asserts the [Log] trait is implemented
-        // on `&dyn Log`, `Box<dyn Log>`, and `Arc<dyn Log>`. Kotlin reference
-        // types already carry that contract: a [Log] instance held through
-        // any reference (val, lateinit, smart-cast, lambda capture) is
-        // already a [Log]. The Kotlin port collapses the type-level check
-        // into a single nullable assertion that an arbitrary [Log] value
-        // type-checks where a [Log] is required.
-        val direct: Log = NoOpLog
-        val viaInterface: Log = direct
-        assertEquals(false, viaInterface.enabled(Metadata.builder().target("x").build()))
+        assertEquals(30u, recordTest.line())
     }
 
     @Test
@@ -315,33 +292,25 @@ class LibTest {
             "attempted to convert a string that doesn't match an existing log level",
             e.message,
         )
-        assertFalse(Level.fromStr("notalevel").isSuccess)
-    }
-
-    private object NoOpLog : Log {
-        override fun enabled(metadata: Metadata): Boolean = false
-
-        override fun log(record: Record) = Unit
-
-        override fun flush() = Unit
+        assertEquals(
+            "attempted to convert a string that doesn't match an existing log level",
+            e.toString(),
+        )
+        val error = Level.fromStr("notalevel").exceptionOrNull()
+        assertIs<ParseLevelError>(error)
+        assertEquals(ParseLevelError(), error)
     }
 }
 
-/**
- * Ports of the upstream `#[cfg(feature = "kv")]` tests that exercise the
- * structured key-values surface (`tmp/log/src/lib.rs` lines 1930-1978). The
- * Kotlin port unconditionally supports key-values, so the `feature = "kv"`
- * cfg is dropped in translation.
- */
 class LibKeyValuesTest {
     @Test
     fun testRecordKeyValuesBuilder() {
         var seenPairs = 0
         val visitor =
-            object : io.github.kotlinmania.log.kv.VisitSource {
+            object : VisitSource {
                 override fun visitPair(
-                    key: io.github.kotlinmania.log.kv.Key,
-                    value: io.github.kotlinmania.log.kv.Value,
+                    key: Key,
+                    value: Value,
                 ): Result<Unit> {
                     seenPairs += 1
                     return Result.success(Unit)
@@ -349,24 +318,14 @@ class LibKeyValuesTest {
             }
 
         val source =
-            io.github.kotlinmania.log.kv.Source { v ->
-                v
-                    .visitPair(
-                        io.github.kotlinmania.log.kv.Key
-                            .fromStr("a"),
-                        1.toValue(),
-                    ).getOrElse { return@Source Result.failure(it) }
-                v.visitPair(
-                    io.github.kotlinmania.log.kv.Key
-                        .fromStr("b"),
-                    2.toValue(),
-                )
-            }
+            listOf(
+                (Key.fromStr("a") to 1.toValue()).asSource(),
+                (Key.fromStr("b") to 2.toValue()).asSource(),
+            ).asSource()
 
         val recordTest =
             Record
                 .builder()
-                .target("test")
                 .keyValues(source)
                 .build()
 
@@ -377,34 +336,20 @@ class LibKeyValuesTest {
     @Test
     fun testRecordKeyValuesGetCoerce() {
         val source =
-            io.github.kotlinmania.log.kv.Source { v ->
-                v
-                    .visitPair(
-                        io.github.kotlinmania.log.kv.Key
-                            .fromStr("a"),
-                        io.github.kotlinmania.log.kv.Value
-                            .from("1"),
-                    ).getOrElse { return@Source Result.failure(it) }
-                v.visitPair(
-                    io.github.kotlinmania.log.kv.Key
-                        .fromStr("b"),
-                    io.github.kotlinmania.log.kv.Value
-                        .from("2"),
-                )
-            }
+            listOf(
+                (Key.fromStr("a") to "1".toValue()).asSource(),
+                (Key.fromStr("b") to "2".toValue()).asSource(),
+            ).asSource()
         val record =
             Record
                 .builder()
-                .target("test")
                 .keyValues(source)
                 .build()
 
-        val got =
-            record.keyValues().get(
-                io.github.kotlinmania.log.kv.Key
-                    .fromStr("b"),
-            )
-                ?: error("missing key")
-        assertEquals("2", got.toBorrowedStr())
+        val got = assertNotNull(record.keyValues().get(Key.fromStr("b")), "missing key")
+        val borrowed = assertNotNull(got.toBorrowedStr(), "invalid value")
+        assertEquals("2", borrowed)
     }
+
+    // testForeignImpl requires the unported reference, Box and Arc Log implementations, including unsized types.
 }

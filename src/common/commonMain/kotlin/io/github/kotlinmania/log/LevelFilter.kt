@@ -1,4 +1,3 @@
-// port-lint: source lib.rs
 package io.github.kotlinmania.log
 
 import io.github.kotlinmania.serde.SerdeResult
@@ -61,13 +60,6 @@ public enum class LevelFilter(
     public fun asStr(): String = LOG_LEVEL_NAMES[discriminant]
 
     /**
-     * Iterate through all supported filtering levels.
-     *
-     * The order of iteration is from less to more verbose filtering.
-     */
-    public fun iter(): Iterator<LevelFilter> = (0..5).asSequence().map { idx -> fromUsize(idx)!! }.iterator()
-
-    /**
      * Get the next-highest [LevelFilter] from this one.
      *
      * If the current [LevelFilter] is at the highest level, the returned [LevelFilter] will be the
@@ -98,7 +90,29 @@ public enum class LevelFilter(
             Trace -> serializer.serializeUnitVariant("LevelFilter", 5u, "TRACE")
         }
 
+    public fun eq(other: Level): Boolean = other.eq(this)
+
     public companion object : Deserialize<LevelFilter> by LevelFilterDeserialize {
+        /**
+         * Returns the most verbose logging level filter.
+         */
+        public fun max(): LevelFilter = Trace
+
+        /**
+         * Iterate through all supported filtering levels.
+         *
+         * The order of iteration is from less to more verbose filtering.
+         *
+         * # Examples
+         *
+         * ```kotlin
+         * val levels = LevelFilter.iter()
+         * assertEquals(LevelFilter.Off, levels.next())
+         * assertEquals(LevelFilter.Trace, levels.asSequence().last())
+         * ```
+         */
+        public fun iter(): Iterator<LevelFilter> = (0..5).asSequence().map { idx -> fromUsize(idx)!! }.iterator()
+
         internal fun fromUsize(u: Int): LevelFilter? =
             when (u) {
                 0 -> Off
@@ -111,6 +125,9 @@ public enum class LevelFilter(
             }
 
         public fun fromStr(level: String): Result<LevelFilter> {
+            if (level.any { it.code >= 128 }) {
+                return Result.failure(ParseLevelError())
+            }
             for (idx in 0 until LOG_LEVEL_NAMES.size) {
                 if (LOG_LEVEL_NAMES[idx].equals(level, ignoreCase = true)) {
                     return Result.success(fromUsize(idx)!!)

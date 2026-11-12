@@ -1,20 +1,45 @@
-// port-lint: source lib.rs
 package io.github.kotlinmania.log
 
 /**
  * Metadata about a log message.
+ *
+ * # Use
+ *
+ * `Metadata` structs are created when users of the library use
+ * logging macros.
+ *
+ * They are consumed by implementations of the `Log` trait in the
+ * `enabled` method.
+ *
+ * `Record`s use `Metadata` to determine the log message's severity
+ * and target.
+ *
+ * Users should use the [logEnabled] macro in their code to avoid
+ * constructing expensive log messages.
+ *
+ * # Examples
+ *
+ * ```kotlin
+ * class MyLogger : Log {
+ *     override fun enabled(metadata: Metadata): Boolean {
+ *         return metadata.level() <= Level.Info
+ *     }
+ *
+ *     override fun log(record: Record) {
+ *         if (this.enabled(record.metadata())) {
+ *             println("${record.level()} - ${record.args()}")
+ *         }
+ *     }
+ *
+ *     override fun flush() {}
+ * }
+ * ```
  */
-public data class Metadata(
+@ConsistentCopyVisibility
+public data class Metadata internal constructor(
     internal val level: Level,
     internal val target: String,
 ) {
-    public companion object {
-        /**
-         * Returns a new builder.
-         */
-        public fun builder(): MetadataBuilder = MetadataBuilder.new()
-    }
-
     /**
      * The verbosity level of the message.
      */
@@ -25,46 +50,63 @@ public data class Metadata(
      */
     public fun target(): String = target
 
-    public fun toBuilder(): MetadataBuilder = MetadataBuilder(metadata = this)
+    public fun clone(): Metadata = copy()
+
+    public companion object {
+        /**
+         * Returns a new builder.
+         */
+        public fun builder(): MetadataBuilder = MetadataBuilder.new()
+    }
 }
 
 /**
- * Builder for [Metadata].
+ * Builder for [`Metadata`](struct.Metadata.html).
+ *
+ * Typically should only be used by log library creators or for testing and "shim loggers".
+ * The `MetadataBuilder` can set the different parameters of a `Metadata` object, and returns
+ * the created object when `build` is called.
+ *
+ * # Example
+ *
+ * ```kotlin
+ * val target = "myApp"
+ * val metadata = MetadataBuilder.new().level(Level.Debug).target(target).build()
+ * ```
  */
 public class MetadataBuilder internal constructor(
-    internal val metadata: Metadata,
+    internal var metadata: Metadata,
 ) {
-    public companion object {
-        /**
-         * Construct a new [MetadataBuilder].
-         *
-         * The default options are:
-         *
-         * - level: [Level.Info]
-         * - target: ""
-         */
-        public fun new(): MetadataBuilder =
-            MetadataBuilder(
-                metadata =
-                    Metadata(
-                        level = Level.Info,
-                        target = "",
-                    ),
-            )
+    /**
+     * Setter for [`level`](struct.Metadata.html#method.level).
+     */
+    public fun level(arg: Level): MetadataBuilder {
+        metadata = metadata.copy(level = arg)
+        return this
     }
 
     /**
-     * Setter for [Metadata.level].
+     * Setter for [`target`](struct.Metadata.html#method.target).
      */
-    public fun level(arg: Level): MetadataBuilder = MetadataBuilder(metadata.copy(level = arg))
+    public fun target(target: String): MetadataBuilder {
+        metadata = metadata.copy(target = target)
+        return this
+    }
 
     /**
-     * Setter for [Metadata.target].
+     * Returns a `Metadata` object.
      */
-    public fun target(target: String): MetadataBuilder = MetadataBuilder(metadata.copy(target = target))
+    public fun build(): Metadata = metadata.clone()
 
-    /**
-     * Returns a [Metadata] object.
-     */
-    public fun build(): Metadata = metadata
+    public companion object {
+        /**
+         * Construct a new `MetadataBuilder`.
+         *
+         * The default options are:
+         *
+         * - `level`: `Level.Info`
+         * - `target`: `""`
+         */
+        public fun new(): MetadataBuilder = MetadataBuilder(Metadata(Level.Info, ""))
+    }
 }

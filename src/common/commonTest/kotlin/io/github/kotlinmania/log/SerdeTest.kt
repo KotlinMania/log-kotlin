@@ -1,12 +1,12 @@
 // port-lint: source serde.rs
 package io.github.kotlinmania.log
 
+import io.github.kotlinmania.serdejson.fromStr
+import io.github.kotlinmania.serdejson.toStr
 import io.github.kotlinmania.serdetest.Token
 import io.github.kotlinmania.serdetest.assertDeTokens
 import io.github.kotlinmania.serdetest.assertDeTokensError
 import io.github.kotlinmania.serdetest.assertTokens
-import io.github.kotlinmania.serdejson.fromStr
-import io.github.kotlinmania.serdejson.toStr
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

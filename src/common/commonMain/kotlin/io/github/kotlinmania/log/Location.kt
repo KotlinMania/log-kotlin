@@ -1,4 +1,3 @@
-// port-lint: source lib.rs
 package io.github.kotlinmania.log
 
 /**
@@ -6,7 +5,7 @@ package io.github.kotlinmania.log
  */
 public data class Location(
     public val file: String?,
-    public val line: Int?,
+    public val line: UInt?,
 ) {
     public companion object {
         public fun caller(): Location = Location(file = null, line = null)

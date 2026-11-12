@@ -6,6 +6,7 @@ package io.github.kotlinmania.log
 import io.github.kotlinmania.log.kv.Key
 import io.github.kotlinmania.log.kv.Source
 import io.github.kotlinmania.log.kv.Value
+import io.github.kotlinmania.log.kv.asSource
 import kotlin.native.HiddenFromObjC
 
 /**
@@ -88,7 +89,7 @@ private fun <L : Log> logImpl(
             .modulePathStatic(modulePath)
             .fileStatic(loc.file)
             .line(loc.line)
-            .keyValues(kvs)
+            .keyValues(kvs.asSource())
 
     logger.log(builder.build())
 }
