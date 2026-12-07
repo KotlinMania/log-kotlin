@@ -1,4 +1,3 @@
-// port-lint: source kv/mod.rs
 package io.github.kotlinmania.log.kv
 
 /**

@@ -1,4 +1,4 @@
-// port-lint: ignore — Kotlin-only fixed-width 128-bit integer wrappers. Rust has native u128/i128; this file fills that gap so the kv u128/i128 surface in value.rs has a portable Kotlin counterpart without pulling an arbitrary-precision big-integer dependency that isn't published for every Kotlin Multiplatform target.
+// Kotlin-only fixed-width 128-bit integer wrappers. Rust has native u128/i128; this file fills that gap so the kv u128/i128 surface in value.rs has a portable Kotlin counterpart without pulling an arbitrary-precision big-integer dependency that isn't published for every Kotlin Multiplatform target.
 package io.github.kotlinmania.log.kv
 
 /**
@@ -159,7 +159,9 @@ private fun divmod128By64(hi: ULong, lo: ULong, divisor: ULong): Triple<ULong, U
     var quotientLo: ULong = 0u
     var remainder: ULong = 0u
     for (i in 127 downTo 0) {
-        // Shift remainder left by 1 and pull in the next bit of the dividend.
+        // Shift remainder left by 1 and pull in the next bit of the dividend,
+        // preserving bit 63 as a carry so divisors > 2^63 (such as 10^19) never lose it.
+        val carry = (remainder and (1uL shl 63)) != 0uL
         val bit: ULong =
             if (i >= 64) {
                 (hi shr (i - 64)) and 1uL
@@ -167,7 +169,7 @@ private fun divmod128By64(hi: ULong, lo: ULong, divisor: ULong): Triple<ULong, U
                 (lo shr i) and 1uL
             }
         remainder = (remainder shl 1) or bit
-        if (remainder >= divisor) {
+        if (carry || remainder >= divisor) {
             remainder -= divisor
             if (i >= 64) {
                 quotientHi = quotientHi or (1uL shl (i - 64))
