@@ -16,16 +16,16 @@ For every Rust crate this repo owns (under `tmp/`), this file lists every **cros
 
 | package | module | inbound use sites | distinct caller crates | distinct caller repos | codex sites |
 |---|---|---:|---:|---:|---:|
-| `log` | `log` | 132 | 23 | 16 | 5 |
+| `log` | `log` | 250 | 41 | 21 | 5 |
 | `optimized` | `optimized` | 0 | 0 | 0 | 0 |
 
 ## `log`
 
-### Inbound symbols (22 distinct, 132 total `use` sites)
+### Inbound symbols (23 distinct, 250 total `use` sites)
 
 Sorted by codex demand, then total demand. The first symbols are the priority queue for porting `log`.
 
-#### `log::info` — 12 site(s) (1 codex, 11 other, 7 caller crates)
+#### `log::info` — 25 site(s) (1 codex, 24 other, 16 caller crates)
 
 - ✅ `codex-kotlin/codex-execpolicy-legacy` `src/policy_parser.rs:8` — `use log::info`
 - `env-logger-kotlin/env_logger` `examples/custom_default_format.rs:1` — `use log::info`
@@ -38,16 +38,24 @@ Sorted by codex demand, then total demand. The first symbols are the priority qu
 - `libwebrtc-kotlin/local_video` `src/subscriber.rs:11` — `use log::info`
 - `libwebrtc-kotlin/webrtc-sys` `src/jsep.rs:102` — `use log::info`
 - `sentry-kotlin/sentry` `examples/log-demo.rs:1` — `use log::info`
-- `tokio-tungstenite-kotlin/tokio-tungstenite` `examples/echo-server.rs:17` — `use log::info`
+- `symphonia-kotlin/symphonia-bundle-flac` `src/demuxer.rs:27` — `use log::info`
+- _… and 13 more site(s)._
 
-#### `log::LevelFilter` — 6 site(s) (1 codex, 5 other, 4 caller crates)
+#### `log::LevelFilter` — 18 site(s) (1 codex, 17 other, 6 caller crates)
 
 - ✅ `codex-kotlin/codex-state` `src/runtime.rs:35` — `use log::LevelFilter`
 - `env-logger-kotlin/env_logger` `examples/direct_logger.rs:4` — `use log::LevelFilter`
 - `env-logger-kotlin/env_logger` `examples/filters_from_code.rs:4` — `use log::LevelFilter`
 - `env-logger-kotlin/env_logger` `src/logger.rs:2` — `use log::LevelFilter`
+- `envfilter-kotlin/env_filter` `src/directive.rs:2` — `use log::LevelFilter`
+- `envfilter-kotlin/env_filter` `src/filter.rs:4` — `use log::LevelFilter`
+- `envfilter-kotlin/env_filter` `src/filter.rs:261` — `use log::LevelFilter`
+- `envfilter-kotlin/env_filter` `src/parser.rs:1` — `use log::LevelFilter`
+- `envfilter-kotlin/env_filter` `src/parser.rs:119` — `use log::LevelFilter`
 - `libwebrtc-kotlin/livekit-uniffi` `src/log_forward.rs:1` — `use log::LevelFilter`
 - `libwebrtc-kotlin/mobile` `src/lib.rs:430` — `use log::LevelFilter`
+- `tui-logger-kotlin/tui-logger` `src/config/level_config.rs:4` — `use log::LevelFilter`
+- _… and 6 more site(s)._
 
 #### `log::LogEntry` — 1 site(s) (1 codex, 0 other, 1 caller crates)
 
@@ -61,7 +69,39 @@ Sorted by codex demand, then total demand. The first symbols are the priority qu
 
 - ✅ `codex-kotlin/codex-state` `src/model/mod.rs:21` — `pub_use log::LogRow`
 
-#### `log::trace` — 27 site(s) (0 codex, 27 other, 6 caller crates)
+#### `log::debug` — 43 site(s) (0 codex, 43 other, 22 caller crates)
+
+- `env-logger-kotlin/env_logger` `examples/default.rs:1` — `use log::debug`
+- `env-logger-kotlin/env_logger` `examples/filters_from_code.rs:4` — `use log::debug`
+- `env-logger-kotlin/env_logger` `examples/in_tests.rs:7` — `use log::debug`
+- `keyring-kotlin/keyring` `src/keyutils_persistent.rs:1` — `use log::debug`
+- `keyring-kotlin/keyring` `src/lib.rs:2` — `use log::debug`
+- `libwebrtc-kotlin/local_audio` `src/main.rs:28` — `use log::debug`
+- `libwebrtc-kotlin/local_video` `src/publisher.rs:9` — `use log::debug`
+- `libwebrtc-kotlin/local_video` `src/subscriber.rs:11` — `use log::debug`
+- `native-tls-kotlin/native-tls` `src/imp/openssl.rs:17` — `use log::debug`
+- `os-info-kotlin/os_info` `src/linux/lsb_release.rs:4` — `use log::debug`
+- `sentry-kotlin/sentry` `examples/log-demo.rs:1` — `use log::debug`
+- `serial-test-kotlin/serial_test` `src/file_lock.rs:3` — `use log::debug`
+- _… and 31 more site(s)._
+
+#### `log::warn` — 37 site(s) (0 codex, 37 other, 16 caller crates)
+
+- `arboard-kotlin/arboard` `src/platform/linux/mod.rs:9` — `use log::warn`
+- `arboard-kotlin/arboard` `src/platform/linux/x11.rs:20` — `use log::warn`
+- `env-logger-kotlin/env_logger` `examples/default.rs:1` — `use log::warn`
+- `env-logger-kotlin/env_logger` `examples/filters_from_code.rs:4` — `use log::warn`
+- `libwebrtc-kotlin/local_audio` `src/audio_capture.rs:4` — `use log::warn`
+- `libwebrtc-kotlin/local_audio` `src/main.rs:28` — `use log::warn`
+- `os-info-kotlin/os_info` `src/linux/file_release.rs:4` — `use log::warn`
+- `os-info-kotlin/os_info` `src/macos/mod.rs:2` — `use log::warn`
+- `sentry-kotlin/sentry` `examples/log-demo.rs:1` — `use log::warn`
+- `symphonia-kotlin/symphonia-bundle-flac` `src/decoder.rs:26` — `use log::warn`
+- `symphonia-kotlin/symphonia-bundle-flac` `src/parser.rs:15` — `use log::warn`
+- `symphonia-kotlin/symphonia-bundle-mp3` `src/demuxer.rs:25` — `use log::warn`
+- _… and 25 more site(s)._
+
+#### `log::trace` — 30 site(s) (0 codex, 30 other, 9 caller crates)
 
 - `arboard-kotlin/arboard` `src/platform/linux/mod.rs:9` — `use log::trace`
 - `arboard-kotlin/arboard` `src/platform/linux/x11.rs:20` — `use log::trace`
@@ -75,9 +115,9 @@ Sorted by codex demand, then total demand. The first symbols are the priority qu
 - `os-info-kotlin/os_info` `src/emscripten/mod.rs:1` — `use log::trace`
 - `os-info-kotlin/os_info` `src/freebsd/mod.rs:3` — `use log::trace`
 - `os-info-kotlin/os_info` `src/illumos/mod.rs:3` — `use log::trace`
-- _… and 15 more site(s)._
+- _… and 18 more site(s)._
 
-#### `log::*` — 18 site(s) (0 codex, 18 other, 3 caller crates)
+#### `log::*` — 27 site(s) (0 codex, 27 other, 4 caller crates)
 
 - `tokio-tungstenite-kotlin/tokio-tungstenite` `examples/autobahn-client.rs:2` — `use log::*`
 - `tokio-tungstenite-kotlin/tokio-tungstenite` `examples/autobahn-server.rs:2` — `use log::*`
@@ -87,13 +127,13 @@ Sorted by codex demand, then total demand. The first symbols are the priority qu
 - `tokio-tungstenite-kotlin/tokio-tungstenite` `src/lib.rs:33` — `use log::*`
 - `tokio-tungstenite-kotlin/tokio-tungstenite` `tests/communication.rs:4` — `use log::*`
 - `tracing-kotlin/tracing` `src/lib.rs:1148` — `pub_use log::*`
-- `tungstenite-kotlin/tungstenite` `examples/autobahn-client.rs:1` — `use log::*`
-- `tungstenite-kotlin/tungstenite` `examples/autobahn-server.rs:5` — `use log::*`
-- `tungstenite-kotlin/tungstenite` `src/client.rs:10` — `use log::*`
-- `tungstenite-kotlin/tungstenite` `src/extensions/compression/deflate/config.rs:4` — `use log::*`
-- _… and 6 more site(s)._
+- `tui-logger-kotlin/tui-logger` `examples/demo.rs:2` — `use log::*`
+- `tui-logger-kotlin/tui-logger` `tests/empty_log.rs:1` — `use log::*`
+- `tui-logger-kotlin/tui-logger` `tests/envfilter.rs:1` — `use log::*`
+- `tui-logger-kotlin/tui-logger` `tests/formatter_wrap.rs:1` — `use log::*`
+- _… and 15 more site(s)._
 
-#### `log::error` — 17 site(s) (0 codex, 17 other, 6 caller crates)
+#### `log::error` — 24 site(s) (0 codex, 24 other, 10 caller crates)
 
 - `arboard-kotlin/arboard` `src/platform/linux/x11.rs:20` — `use log::error`
 - `env-logger-kotlin/env_logger` `examples/default.rs:1` — `use log::error`
@@ -107,75 +147,65 @@ Sorted by codex demand, then total demand. The first symbols are the priority qu
 - `os-info-kotlin/os_info` `src/illumos/mod.rs:3` — `use log::error`
 - `os-info-kotlin/os_info` `src/netbsd/mod.rs:2` — `use log::error`
 - `os-info-kotlin/os_info` `src/openbsd/mod.rs:2` — `use log::error`
-- _… and 5 more site(s)._
+- _… and 12 more site(s)._
 
-#### `log::debug` — 16 site(s) (0 codex, 16 other, 9 caller crates)
-
-- `env-logger-kotlin/env_logger` `examples/default.rs:1` — `use log::debug`
-- `env-logger-kotlin/env_logger` `examples/filters_from_code.rs:4` — `use log::debug`
-- `env-logger-kotlin/env_logger` `examples/in_tests.rs:7` — `use log::debug`
-- `keyring-kotlin/keyring` `src/keyutils_persistent.rs:1` — `use log::debug`
-- `keyring-kotlin/keyring` `src/lib.rs:2` — `use log::debug`
-- `libwebrtc-kotlin/local_audio` `src/main.rs:28` — `use log::debug`
-- `libwebrtc-kotlin/local_video` `src/publisher.rs:9` — `use log::debug`
-- `libwebrtc-kotlin/local_video` `src/subscriber.rs:11` — `use log::debug`
-- `os-info-kotlin/os_info` `src/linux/lsb_release.rs:4` — `use log::debug`
-- `sentry-kotlin/sentry` `examples/log-demo.rs:1` — `use log::debug`
-- `serial-test-kotlin/serial_test` `src/file_lock.rs:3` — `use log::debug`
-- `serial-test-kotlin/serial_test` `src/rwlock.rs:2` — `use log::debug`
-- _… and 4 more site(s)._
-
-#### `log::warn` — 9 site(s) (0 codex, 9 other, 5 caller crates)
-
-- `arboard-kotlin/arboard` `src/platform/linux/mod.rs:9` — `use log::warn`
-- `arboard-kotlin/arboard` `src/platform/linux/x11.rs:20` — `use log::warn`
-- `env-logger-kotlin/env_logger` `examples/default.rs:1` — `use log::warn`
-- `env-logger-kotlin/env_logger` `examples/filters_from_code.rs:4` — `use log::warn`
-- `libwebrtc-kotlin/local_audio` `src/audio_capture.rs:4` — `use log::warn`
-- `libwebrtc-kotlin/local_audio` `src/main.rs:28` — `use log::warn`
-- `os-info-kotlin/os_info` `src/linux/file_release.rs:4` — `use log::warn`
-- `os-info-kotlin/os_info` `src/macos/mod.rs:2` — `use log::warn`
-- `sentry-kotlin/sentry` `examples/log-demo.rs:1` — `use log::warn`
-
-#### `log::Record` — 5 site(s) (0 codex, 5 other, 2 caller crates)
+#### `log::Record` — 10 site(s) (0 codex, 10 other, 4 caller crates)
 
 - `env-logger-kotlin/env_logger` `examples/direct_logger.rs:4` — `use log::Record`
 - `env-logger-kotlin/env_logger` `src/fmt/mod.rs:68` — `use log::Record`
 - `env-logger-kotlin/env_logger` `src/fmt/mod.rs:621` — `use log::Record`
 - `env-logger-kotlin/env_logger` `src/logger.rs:2` — `use log::Record`
+- `envfilter-kotlin/env_filter` `src/filter.rs:4` — `use log::Record`
 - `libwebrtc-kotlin/livekit-uniffi` `src/log_forward.rs:1` — `use log::Record`
+- `tui-logger-kotlin/tui-logger` `src/logger/api.rs:9` — `use log::Record`
+- `tui-logger-kotlin/tui-logger` `src/logger/inner.rs:5` — `use log::Record`
+- `tui-logger-kotlin/tui-logger` `src/slog.rs:4` — `use log::Record`
+- `tui-logger-kotlin/tui-logger` `src/tracing_subscriber.rs:4` — `use log::Record`
 
-#### `log::Level` — 4 site(s) (0 codex, 4 other, 2 caller crates)
+#### `log::Level` — 8 site(s) (0 codex, 8 other, 4 caller crates)
 
 - `env-logger-kotlin/env_logger` `examples/direct_logger.rs:4` — `use log::Level`
 - `env-logger-kotlin/env_logger` `src/fmt/mod.rs:67` — `use log::Level`
 - `env-logger-kotlin/env_logger` `src/fmt/mod.rs:621` — `use log::Level`
+- `envfilter-kotlin/env_filter` `src/directive.rs:1` — `use log::Level`
+- `envfilter-kotlin/env_filter` `src/filter.rs:261` — `use log::Level`
 - `libwebrtc-kotlin/livekit-uniffi` `src/log_forward.rs:1` — `use log::Level`
+- `tui-logger-kotlin/tui-logger` `src/logger/inner.rs:5` — `use log::Level`
+- `tui-logger-kotlin/tui-logger` `src/widget/target.rs:14` — `use log::Level`
 
-#### `log::Log` — 4 site(s) (0 codex, 4 other, 3 caller crates)
+#### `log::Log` — 8 site(s) (0 codex, 8 other, 5 caller crates)
 
 - `env-logger-kotlin/env_logger` `examples/direct_logger.rs:4` — `use log::Log`
 - `env-logger-kotlin/env_logger` `src/logger.rs:2` — `use log::Log`
+- `envfilter-kotlin/env_filter` `src/filtered_log.rs:1` — `use log::Log`
 - `libwebrtc-kotlin/livekit-ffi` `src/server/logger.rs:21` — `use log::Log`
 - `libwebrtc-kotlin/livekit-uniffi` `src/log_forward.rs:1` — `use log::Log`
+- `tui-logger-kotlin/tui-logger` `src/logger/inner.rs:5` — `use log::Log`
+- `tui-logger-kotlin/tui-logger` `src/slog.rs:4` — `use log::Log`
+- `tui-logger-kotlin/tui-logger` `src/tracing_subscriber.rs:4` — `use log::Log`
 
-#### `log` — 3 site(s) (0 codex, 3 other, 3 caller crates)
+#### `log` — 5 site(s) (0 codex, 5 other, 4 caller crates)
 
 - `icu-provider-kotlin/icu_provider` `src/lib.rs:194` — `pub_use log`
 - `libwebrtc-kotlin/livekit-ffi` `src/server/logger.rs:21` — `use log`
 - `rustls-kotlin/rustls` `src/lib.rs:404` — `use log`
+- `tui-logger-kotlin/tui-logger` `src/slog.rs:4` — `use log`
+- `tui-logger-kotlin/tui-logger` `src/tracing_subscriber.rs:4` — `use log`
 
-#### `log::Metadata` — 1 site(s) (0 codex, 1 other, 1 caller crates)
+#### `log::Metadata` — 3 site(s) (0 codex, 3 other, 3 caller crates)
 
 - `env-logger-kotlin/env_logger` `src/logger.rs:2` — `use log::Metadata`
+- `envfilter-kotlin/env_filter` `src/filter.rs:4` — `use log::Metadata`
+- `tui-logger-kotlin/tui-logger` `src/logger/inner.rs:5` — `use log::Metadata`
+
+#### `log::SetLoggerError` — 2 site(s) (0 codex, 2 other, 2 caller crates)
+
+- `env-logger-kotlin/env_logger` `src/logger.rs:2` — `use log::SetLoggerError`
+- `tui-logger-kotlin/tui-logger` `src/logger/api.rs:10` — `use log::SetLoggerError`
 
 #### `log::MetadataBuilder` — 1 site(s) (0 codex, 1 other, 1 caller crates)
 
 - `env-logger-kotlin/env_logger` `examples/direct_logger.rs:4` — `use log::MetadataBuilder`
-
-#### `log::SetLoggerError` — 1 site(s) (0 codex, 1 other, 1 caller crates)
-
-- `env-logger-kotlin/env_logger` `src/logger.rs:2` — `use log::SetLoggerError`
 
 #### `log::kv::Error` — 1 site(s) (0 codex, 1 other, 1 caller crates)
 
@@ -196,6 +226,10 @@ Sorted by codex demand, then total demand. The first symbols are the priority qu
 #### `log::kv::VisitSource` — 1 site(s) (0 codex, 1 other, 1 caller crates)
 
 - `env-logger-kotlin/env_logger` `src/fmt/kv.rs:8` — `use log::kv::VisitSource`
+
+#### `log::log_enabled` — 1 site(s) (0 codex, 1 other, 1 caller crates)
+
+- `symphonia-kotlin/symphonia-bundle-flac` `src/decoder.rs:26` — `use log::log_enabled`
 
 ## `optimized`
 

@@ -5,11 +5,11 @@ Based on AST analysis, here are the concrete next steps.
 ## Summary
 
 - **Files Present:** 9/9 (100.0%)
-- **Function parity:** 221/371 matched (target 337) — 59.6%
-- **Class/type parity:** 32/40 matched (target 68) — 80.0%
-- **Combined symbol parity:** 253/411 matched (target 405) — 61.6%
+- **Function parity:** 219/371 matched (target 319) — 59.0%
+- **Class/type parity:** 32/40 matched (target 62) — 80.0%
+- **Combined symbol parity:** 251/411 matched (target 381) — 61.1%
 - **Average inline-code cosine:** 0.08 (function body across 8 matched files)
-- **Average documentation cosine:** 0.62 (doc text across 8 matched files)
+- **Average documentation cosine:** 0.60 (doc text across 8 matched files)
 - **Cheat-zeroed Files:** 6
 - **Critical Issues:** 9 files with <0.60 function similarity
 - **Needs Review:** 0 files with 0.60-0.84 function similarity
@@ -48,7 +48,7 @@ Every matched file is listed below with function and type symbol parity.
 - **Priority Score:** 2643910.0
 - **Functions:** 70/132 matched (target 101)
 - **Missing functions:** `null`, `fmt`, `serialize`, `stream`, `stream_ref`, `from`, `visit_null`, `visit_i64`, `visit_u128`, `visit_i128`, `visit_f64`, `visit_bool`, `visit_str`, `visit_char`, `visit_error`, `visit_borrowed_error`, `visit_any`, `visit_u64`, `visit_i64`, `visit_u128`, `visit_i128`, `visit_f64`, `visit_bool`, `visit_str`, `visit_borrowed_str`, `visit_char`, `visit_error`, `visit_borrowed_error`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `fmt`, `fmt`, `to_test_token`, `visit`, `is`, `to_token`, `unsigned`, `signed`, `float`, `bool`, `str`, `char`, `visit_any`, `visit_u64`, `visit_any`, `visit_borrowed_str`
-- **Types:** 6/7 matched (target 21)
+- **Types:** 6/7 matched (target 20)
 - **Missing types:** `InnerVisitValue`
 - **Tests:** 9/21 matched
 
@@ -60,20 +60,20 @@ Every matched file is listed below with function and type symbol parity.
 - **Priority Score:** 436110.0
 - **Functions:** 13/56 matched (target 18)
 - **Missing functions:** `get`, `count`, `visit`, `get`, `count`, `visit`, `get`, `count`, `visit`, `get`, `count`, `visit_pair`, `visit_pair`, `visit_pair`, `visit_pair`, `visit`, `get`, `count`, `visit`, `get`, `count`, `visit`, `get`, `count`, `visit`, `get`, `count`, `visit_pair`, `visit`, `get`, `count`, `visit`, `get`, `count`, `count`, `get`, `source_is_object_safe`, `_check`, `visitor_is_object_safe`, `_check`, `count`, `visit`, `get`
-- **Types:** 5/5 matched (target 7)
+- **Types:** 5/5 matched (target 6)
 - **Missing types:** _none_
 - **Tests:** 2/11 matched
 - **Lint issues:** 1
 
 ### 4. lib
 
-- **Target:** `log.Lib [ZERO]`
+- **Target:** `log.Log [ZERO]`
 - **Similarity:** 0.00
 - **Dependents:** 0
 - **Priority Score:** 362510.0
-- **Functions:** 80/110 matched (target 104)
+- **Functions:** 80/110 matched (target 93)
 - **Missing functions:** `load`, `store`, `eq`, `partial_cmp`, `fmt`, `eq`, `partial_cmp`, `fmt`, `max`, `get`, `fmt`, `module_path_static`, `file_static`, `default`, `new`, `default`, `enabled`, `log`, `flush`, `enabled`, `log`, `flush`, `set_logger_inner`, `fmt`, `fmt`, `test_static_max_level_debug`, `test_static_max_level_release`, `visit_pair`, `assert_is_log`, `forall`
-- **Types:** 10/15 matched (target 16)
+- **Types:** 10/15 matched
 - **Missing types:** `AtomicUsize`, `Err`, `MaybeStaticStr`, `KeyValues`, `TestVisitSource`
 - **Tests:** 23/28 matched
 - **Lint issues:** 1
@@ -83,10 +83,10 @@ Every matched file is listed below with function and type symbol parity.
 - **Target:** `log.Serde`
 - **Similarity:** 0.26
 - **Dependents:** 0
-- **Priority Score:** 73907.4
-- **Functions:** 28/34 matched (target 41)
-- **Missing functions:** `level_token`, `level_bytes_tokens`, `level_variant_tokens`, `level_filter_token`, `level_filter_bytes_tokens`, `level_filter_variant_tokens`
-- **Types:** 4/5 matched (target 10)
+- **Priority Score:** 93907.4
+- **Functions:** 26/34 matched
+- **Missing functions:** `serialize`, `serialize`, `level_token`, `level_bytes_tokens`, `level_variant_tokens`, `level_filter_token`, `level_filter_bytes_tokens`, `level_filter_variant_tokens`
+- **Types:** 4/5 matched (target 7)
 - **Missing types:** `Value`
 - **Tests:** 10/16 matched
 
