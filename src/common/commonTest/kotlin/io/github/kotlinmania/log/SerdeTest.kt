@@ -1,4 +1,4 @@
-// port-lint: source serde.rs
+// port-lint: tests serde.rs
 package io.github.kotlinmania.log
 
 import io.github.kotlinmania.serdejson.fromStr

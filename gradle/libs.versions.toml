@@ -51,10 +51,3 @@ log-commonTest = [
   "serde-test-kotlin",
   "serde-json-kotlin",
 ]
-template-commonMain = [
-  "kotlinx-coroutines-core",
-  "collections-immutable",
-]
-rust-lang-commonMain = [
-  "rust-lang-kotlin",
-]

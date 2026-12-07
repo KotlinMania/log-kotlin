@@ -1,4 +1,4 @@
-// port-lint: source kv/value.rs
+// port-lint: tests kv/value.rs
 package io.github.kotlinmania.log.kv
 
 import kotlin.test.Test
@@ -290,5 +290,13 @@ class ValueTest {
         val shortLived = "A short-lived string"
         shortLived.toValue().visit(extract).getOrThrow()
         assertEquals("A short-lived string", extract.captured)
+    }
+
+    @Test
+    fun int128DecimalFormattingHighLimbs() {
+        assertEquals("18446744073709551616", UInt128(1uL, 0uL).toString())
+        assertEquals("340282366920938463463374607431768211455", UInt128(ULong.MAX_VALUE, ULong.MAX_VALUE).toString())
+        assertEquals("170141183460469231731687303715884105727", Int128((1uL shl 63) - 1uL, ULong.MAX_VALUE).toString())
+        assertEquals("-170141183460469231731687303715884105728", Int128(1uL shl 63, 0uL).toString())
     }
 }

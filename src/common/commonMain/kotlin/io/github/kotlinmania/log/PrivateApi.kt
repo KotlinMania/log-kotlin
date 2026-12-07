@@ -1,32 +1,23 @@
 // port-lint: source __private_api.rs
-@file:OptIn(kotlin.experimental.ExperimentalObjCRefinement::class)
-
 package io.github.kotlinmania.log
 
 import io.github.kotlinmania.log.kv.Key
 import io.github.kotlinmania.log.kv.Source
 import io.github.kotlinmania.log.kv.Value
 import io.github.kotlinmania.log.kv.asSource
-import kotlin.native.HiddenFromObjC
 
 /**
  * WARNING: this is not part of the public API and is subject to change at any time.
  *
- * Every public declaration in this file is annotated `@HiddenFromObjC`. The
- * file exists so the `log!`/`error!`/`warn!`-style Kotlin macros can compile;
- * Swift Export does not need it, and exporting it pulls in the
- * `kotlin.Array<Any?>` and `kotlin.Pair` stdlib bridges (via `vararg Any?`,
- * `List<Pair<...>>`, and `Triple`) which fail `-Werror`.
+ * Internal implementation helpers backing the `log`/`error`/`warn`/`info`/`debug`/`trace`
+ * functions (`__private_api.rs`).
  */
 
-@HiddenFromObjC
 public fun formatArgs(format: String, vararg args: Any?): Arguments = Arguments(format, args.toList())
 
-@HiddenFromObjC
-public fun modulePath(): String = "<module-path>"
+internal fun modulePath(): String = "<module-path>"
 
-@HiddenFromObjC
-public fun stringify(value: Any?): String = value.toString()
+internal fun stringify(value: Any?): String = value.toString()
 
 // Types for the `kv` argument.
 
@@ -57,8 +48,7 @@ private fun List<Pair<String, Value>>.intoSource(): Source =
 /**
  * The global logger proxy.
  */
-@HiddenFromObjC
-public class GlobalLogger : Log {
+internal class GlobalLogger : Log {
     override fun enabled(metadata: Metadata): Boolean = logger().enabled(metadata)
 
     override fun log(record: Record) {
@@ -110,8 +100,7 @@ internal fun <L : Log> log(
     )
 }
 
-@HiddenFromObjC
-public fun <L : Log> enabled(logger: L, level: Level, target: String): Boolean =
+internal fun <L : Log> enabled(logger: L, level: Level, target: String): Boolean =
     logger.enabled(
         Metadata
             .builder()
@@ -120,19 +109,14 @@ public fun <L : Log> enabled(logger: L, level: Level, target: String): Boolean =
             .build(),
     )
 
-@HiddenFromObjC
-public fun loc(): Location = Location.caller()
+internal fun loc(): Location = Location.caller()
 
-@HiddenFromObjC
-public fun <V : io.github.kotlinmania.log.kv.ToValue> captureToValue(v: V): Value = v.toValue()
+internal fun <V : io.github.kotlinmania.log.kv.ToValue> captureToValue(v: V): Value = v.toValue()
 
-@HiddenFromObjC
-public fun captureDebug(v: Any?): Value = Value.fromDebug(v)
+internal fun captureDebug(v: Any?): Value = Value.fromDebug(v)
 
-@HiddenFromObjC
-public fun captureDisplay(v: Any?): Value = Value.fromDisplay(v)
+internal fun captureDisplay(v: Any?): Value = Value.fromDisplay(v)
 
-@HiddenFromObjC
-public fun captureError(v: Throwable): Value = Value.fromDynError(v)
+internal fun captureError(v: Throwable): Value = Value.fromDynError(v)
 
 // captureSval and captureSerde are omitted because they depend on external crates (sval, serde_core).

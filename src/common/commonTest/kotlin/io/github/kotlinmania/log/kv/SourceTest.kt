@@ -1,4 +1,4 @@
-// port-lint: source kv/source.rs
+// port-lint: tests kv/source.rs
 package io.github.kotlinmania.log.kv
 
 import kotlin.test.Test
