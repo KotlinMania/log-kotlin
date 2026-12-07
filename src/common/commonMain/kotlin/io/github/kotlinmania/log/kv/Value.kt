@@ -55,14 +55,9 @@ public class Value internal constructor(
         public fun fromDynError(err: Throwable): Value = Value(ValueInner.Inner.fromDynError(err))
 
         /**
-         * Get a `null` value.
+         * Get a `null` value (upstream `Value::null()`).
          */
         public fun nullValue(): Value = Value(ValueInner.Inner.empty())
-
-        /**
-         * Get a `null` value. Upstream `Value::null()` alias.
-         */
-        public fun `null`(): Value = nullValue()
 
         /**
          * Get a value from a type implementing serde serialization.

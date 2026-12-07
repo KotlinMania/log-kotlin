@@ -158,7 +158,7 @@ public fun <S : Source> List<S>.asSource(): Source =
         Result.success(Unit)
     }
 
-public fun <S : Source> Array<S>.asSource(): Source =
+internal fun <S : Source> Array<S>.asSource(): Source =
     Source { visitor ->
         for (source in this) {
             source.visit(visitor).getOrElse { return@Source Result.failure(it) }
