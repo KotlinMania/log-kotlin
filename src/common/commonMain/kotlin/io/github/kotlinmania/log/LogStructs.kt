@@ -134,14 +134,18 @@ public open class Record(
  * # Examples
  *
  * ```kotlin
- * val record = Record.builder().args("Error!").level(Level.Error).target("myApp").file("server.rs").line(144).modulePath("server").build()
+ * import io.github.kotlinmania.rustlang.std.fmt.Arguments
+ *
+ * val record = Record.builder().args(Arguments("Error!")).level(Level.Error).target("myApp").file("server.rs").line(144).modulePath("server").build()
  * ```
  *
  * Alternatively, use [`MetadataBuilder`](struct.MetadataBuilder.html):
  *
  * ```kotlin
+ * import io.github.kotlinmania.rustlang.std.fmt.Arguments
+ *
  * val errorMetadata = MetadataBuilder.new().target("myApp").level(Level.Error).build()
- * val record = Record.builder().metadata(errorMetadata).args("Error!").line(433).file("app.rs").modulePath("server").build()
+ * val record = Record.builder().metadata(errorMetadata).args(Arguments("Error!")).line(433).file("app.rs").modulePath("server").build()
  * ```
  */
 public open class RecordBuilder(
@@ -239,7 +243,7 @@ public open class RecordBuilder(
          * [formatArgs]: https://doc.rust-lang.org/std/macro.formatArgs.html
          * [Metadata.builder.build]: struct.MetadataBuilder.html#method.build
          */
-        public fun new(): RecordBuilder = RecordBuilder(record = Record(args = "", metadata = Metadata.builder().build(), modulePath = null, file = null, line = null))
+        public fun new(): RecordBuilder = RecordBuilder(record = Record(args = Arguments(""), metadata = Metadata.builder().build(), modulePath = null, file = null, line = null))
 
         public fun default(): RecordBuilder = RecordBuilder.new()
     }
@@ -391,7 +395,7 @@ public open class NopLogger : Log {
  */
 public open class SetLoggerError(
     public var value: Unit,
-) : io.github.kotlinmania.rustlang.core.error.Error {
+) {
     public var field0: Unit
         get() = value
         set(v) {
@@ -399,8 +403,6 @@ public open class SetLoggerError(
         }
 
     public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> = run { fmt.append(SET_LOGGER_ERROR); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
-
-    // The Error trait is not available in libcore
 
     public companion object {
         public fun typeLayout(): TypeLayout<SetLoggerError> =
@@ -432,7 +434,7 @@ public open class SetLoggerError(
  */
 public open class ParseLevelError(
     public var value: Unit,
-) : io.github.kotlinmania.rustlang.core.error.Error {
+) {
     public var field0: Unit
         get() = value
         set(v) {
@@ -440,8 +442,6 @@ public open class ParseLevelError(
         }
 
     public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> = run { fmt.append(LEVEL_PARSE_ERROR); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
-
-    // The Error trait is not available in libcore
 
     public companion object {
         public fun typeLayout(): TypeLayout<ParseLevelError> =

@@ -174,7 +174,7 @@ public sealed class Level(
          * check(Level.Trace == levels.last())
          * ```
          */
-        public fun iter(): Iterator<Level> = (1 until 6).map({ i -> Level.fromUsize(i)!! })
+        public fun iter(): Iterator<Level> = (1 until 6).map({ i -> Level.fromUsize(i)!! }).iterator()
     }
 }
 
@@ -347,7 +347,7 @@ public sealed class LevelFilter {
          * check(LevelFilter.Trace == levels.last())
          * ```
          */
-        public fun iter(): Iterator<LevelFilter> = (0 until 6).map({ i -> LevelFilter.fromUsize(i)!! })
+        public fun iter(): Iterator<LevelFilter> = (0 until 6).map({ i -> LevelFilter.fromUsize(i)!! }).iterator()
     }
 }
 

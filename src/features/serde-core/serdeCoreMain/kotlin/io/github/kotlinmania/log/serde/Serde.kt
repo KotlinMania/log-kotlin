@@ -6,27 +6,27 @@ import io.github.kotlinmania.log.Level
 import io.github.kotlinmania.log.LevelFilter
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.rustlang.core.str.fromUtf8
-import io.github.kotlinmania.serde.de.Deserialize
-import io.github.kotlinmania.serde.de.DeserializeSeed
-import io.github.kotlinmania.serde.de.Deserializer
-import io.github.kotlinmania.serde.de.EnumAccess
 import io.github.kotlinmania.serde.de.Error
-import io.github.kotlinmania.serde.de.Unexpected
-import io.github.kotlinmania.serde.de.VariantAccess
-import io.github.kotlinmania.serde.de.Visitor
-import io.github.kotlinmania.serde.ser.Serialize
-import io.github.kotlinmania.serde.ser.Serializer
+import io.github.kotlinmania.serdecore.de.Deserialize
+import io.github.kotlinmania.serdecore.de.DeserializeSeed
+import io.github.kotlinmania.serdecore.de.Deserializer
+import io.github.kotlinmania.serdecore.de.EnumAccess
+import io.github.kotlinmania.serdecore.de.Unexpected
+import io.github.kotlinmania.serdecore.de.VariantAccess
+import io.github.kotlinmania.serdecore.de.Visitor
+import io.github.kotlinmania.serdecore.ser.Serialize
+import io.github.kotlinmania.serdecore.ser.Serializer
 
 public typealias Value = Level
 
 // The Deserialize impls are handwritten to be case-insensitive using FromStr.
 public fun <S> Level.serialize(serializer: S): Result<Ok, Error> where S : Serializer =
     when (this) {
-        Level.Error -> serializer.serializeUnitVariant("Level", 0, "ERROR")
-        Level.Warn -> serializer.serializeUnitVariant("Level", 1, "WARN")
-        Level.Info -> serializer.serializeUnitVariant("Level", 2, "INFO")
-        Level.Debug -> serializer.serializeUnitVariant("Level", 3, "DEBUG")
-        Level.Trace -> serializer.serializeUnitVariant("Level", 4, "TRACE")
+        Level.Error -> serializer.serializeUnitVariant("Level", 0u, "ERROR")
+        Level.Warn -> serializer.serializeUnitVariant("Level", 1u, "WARN")
+        Level.Info -> serializer.serializeUnitVariant("Level", 2u, "INFO")
+        Level.Debug -> serializer.serializeUnitVariant("Level", 3u, "DEBUG")
+        Level.Trace -> serializer.serializeUnitVariant("Level", 4u, "TRACE")
     }
 
 public fun <D> deserializeLevel(deserializer: D): Result<Level, Error> where D : Deserializer {
@@ -65,12 +65,12 @@ public fun <D> deserializeLevel(deserializer: D): Result<Level, Error> where D :
 
 public fun <S> LevelFilter.serialize(serializer: S): Result<Ok, Error> where S : Serializer =
     when (this) {
-        LevelFilter.Off -> serializer.serializeUnitVariant("LevelFilter", 0, "OFF")
-        LevelFilter.Error -> serializer.serializeUnitVariant("LevelFilter", 1, "ERROR")
-        LevelFilter.Warn -> serializer.serializeUnitVariant("LevelFilter", 2, "WARN")
-        LevelFilter.Info -> serializer.serializeUnitVariant("LevelFilter", 3, "INFO")
-        LevelFilter.Debug -> serializer.serializeUnitVariant("LevelFilter", 4, "DEBUG")
-        LevelFilter.Trace -> serializer.serializeUnitVariant("LevelFilter", 5, "TRACE")
+        LevelFilter.Off -> serializer.serializeUnitVariant("LevelFilter", 0u, "OFF")
+        LevelFilter.Error -> serializer.serializeUnitVariant("LevelFilter", 1u, "ERROR")
+        LevelFilter.Warn -> serializer.serializeUnitVariant("LevelFilter", 2u, "WARN")
+        LevelFilter.Info -> serializer.serializeUnitVariant("LevelFilter", 3u, "INFO")
+        LevelFilter.Debug -> serializer.serializeUnitVariant("LevelFilter", 4u, "DEBUG")
+        LevelFilter.Trace -> serializer.serializeUnitVariant("LevelFilter", 5u, "TRACE")
     }
 
 public fun <D> deserializeLevelFilter(deserializer: D): Result<LevelFilter, Error> where D : Deserializer {

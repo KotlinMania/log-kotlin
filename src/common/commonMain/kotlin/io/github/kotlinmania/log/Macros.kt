@@ -79,17 +79,11 @@ private const val LOG_KEY_TEMPLATE: String = "compileError(\"key value support r
 
 private const val LOG_VALUE_TEMPLATE: String = "compileError(\"key value support requires the `kv` feature of `log`\")"
 
-private const val LOG_VALUE_SVAL_TEMPLATE: String = "privateApi.captureSval(&& \$args)"
+private const val LOG_VALUE_SVAL_TEMPLATE: String = "compileError(\"capturing values as `sval::Value` requites the `kv_sval` feature of `log`\")"
 
-private const val LOG_VALUE_SVAL_TEMPLATE_1: String = "compileError(\"capturing values as `sval::Value` requites the `kv_sval` feature of `log`\")"
+private const val LOG_VALUE_SERDE_TEMPLATE: String = "compileError(\"capturing values as `serde::Serialize` requites the `kv_serde` feature of `log`\")"
 
-private const val LOG_VALUE_SERDE_TEMPLATE: String = "privateApi.captureSerde(&& \$args)"
-
-private const val LOG_VALUE_SERDE_TEMPLATE_1: String = "compileError(\"capturing values as `serde::Serialize` requites the `kv_serde` feature of `log`\")"
-
-private const val LOG_VALUE_ERROR_TEMPLATE: String = "privateApi.captureError(\$args)"
-
-private const val LOG_VALUE_ERROR_TEMPLATE_1: String = "compileError(\"capturing values as `std::error::Error` requites the `kv_std` feature of `log`\")"
+private const val LOG_VALUE_ERROR_TEMPLATE: String = "compileError(\"capturing values as `std::error::Error` requites the `kv_std` feature of `log`\")"
 
 /**
  * The standard logging macro.
@@ -372,22 +366,46 @@ public fun logValue(args: String = ""): String =
     }
 
 public fun logValueSval(args: String = ""): String =
-    if (CFG_FEATURE_KV_SVAL) {
-        LOG_VALUE_SVAL_TEMPLATE.replace("\$args", args)
+    if (args.isEmpty()) {
+        if (!CFG_FEATURE_KV_SVAL) {
+            LOG_VALUE_SVAL_TEMPLATE
+        } else {
+            ""
+        }
     } else {
-        LOG_VALUE_SVAL_TEMPLATE_1
+        if (!CFG_FEATURE_KV_SVAL) {
+            LOG_VALUE_SVAL_TEMPLATE
+        } else {
+            ""
+        }
     }
 
 public fun logValueSerde(args: String = ""): String =
-    if (CFG_FEATURE_KV_SERDE) {
-        LOG_VALUE_SERDE_TEMPLATE.replace("\$args", args)
+    if (args.isEmpty()) {
+        if (!CFG_FEATURE_KV_SERDE) {
+            LOG_VALUE_SERDE_TEMPLATE
+        } else {
+            ""
+        }
     } else {
-        LOG_VALUE_SERDE_TEMPLATE_1
+        if (!CFG_FEATURE_KV_SERDE) {
+            LOG_VALUE_SERDE_TEMPLATE
+        } else {
+            ""
+        }
     }
 
 public fun logValueError(args: String = ""): String =
-    if (CFG_FEATURE_KV_STD) {
-        LOG_VALUE_ERROR_TEMPLATE.replace("\$args", args)
+    if (args.isEmpty()) {
+        if (!CFG_FEATURE_KV_STD) {
+            LOG_VALUE_ERROR_TEMPLATE
+        } else {
+            ""
+        }
     } else {
-        LOG_VALUE_ERROR_TEMPLATE_1
+        if (!CFG_FEATURE_KV_STD) {
+            LOG_VALUE_ERROR_TEMPLATE
+        } else {
+            ""
+        }
     }

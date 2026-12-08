@@ -17,7 +17,6 @@ import io.github.kotlinmania.rustlang.core.num.nonzero.NonZeroU32
 import io.github.kotlinmania.rustlang.core.num.nonzero.NonZeroU64
 import io.github.kotlinmania.rustlang.core.num.nonzero.NonZeroU8
 import io.github.kotlinmania.rustlang.core.num.nonzero.NonZeroUsize
-import io.github.kotlinmania.rustlang.core.ptr.ConstPtr
 import io.github.kotlinmania.rustlang.core.result.Result
 
 // Structured values.
@@ -416,7 +415,7 @@ public interface VisitValue {
     /**
      * Visit an empty value.
      */
-    public fun visitNull(): Result<Unit, Error> = this.visitAny(ConstPtr(0L))
+    public fun visitNull(): Result<Unit, Error> = this.visitAny(Value.Null())
 
     /**
      * Visit an unsigned integer.

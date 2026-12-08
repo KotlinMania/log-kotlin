@@ -529,11 +529,7 @@ public class LogInlineTests {
         // Assert these statements for all T: Log + ?Sized
         fun <T : Log> forall() {
             assertIsLog<T>()
-            assertIsLog<T>()
-            assertIsLog<T>()
         }
-        assertIsLog<Log>()
-        assertIsLog<Log>()
         assertIsLog<Log>()
     }
 }

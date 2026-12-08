@@ -5,6 +5,9 @@ import io.github.kotlinmania.log.Level
 import io.github.kotlinmania.log.LevelFilter
 import io.github.kotlinmania.serde.de.Error
 import io.github.kotlinmania.serdetest.Token
+import io.github.kotlinmania.serdetest.assertDeTokens
+import io.github.kotlinmania.serdetest.assertDeTokensError
+import io.github.kotlinmania.serdetest.assertTokens
 
 internal fun levelToken(variant: String): Token = Token.UnitVariant(name = "Level", variant = variant)
 

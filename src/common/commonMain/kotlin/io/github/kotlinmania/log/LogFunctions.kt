@@ -1,12 +1,13 @@
 package io.github.kotlinmania.log
 
-import io.github.kotlinmania.rustlang.alloc.boxed.Box
-import io.github.kotlinmania.rustlang.alloc.boxed.new
 import io.github.kotlinmania.rustlang.core.intrinsics.kmSpinLoopHint
 import io.github.kotlinmania.rustlang.core.mem.UnresolvedTypeLayout
 import io.github.kotlinmania.rustlang.core.mem.transmuteWithLayouts
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.rustlang.core.sync.atomic.Ordering
+import io.github.kotlinmania.rustlang.core.sync.atomic.compareExchange
+import io.github.kotlinmania.rustlang.core.sync.atomic.load
+import io.github.kotlinmania.rustlang.core.sync.atomic.store
 
 /**
  * Sets the global maximum log level.
@@ -71,23 +72,6 @@ public fun maxLevel(): LevelFilter {
     // So any Int stored in `MAX_LOG_LEVEL_FILTER` is a valid discriminant.
     return transmuteWithLayouts<Int, LevelFilter>(MAX_LOG_LEVEL_FILTER.load(Ordering.Relaxed), UnresolvedTypeLayout<Int>(), UnresolvedTypeLayout<LevelFilter>())
 }
-
-/**
- * Sets the global logger to a `Holder<Log>`.
- *
- * This is a simple convenience wrapper over `setLogger`, which takes a
- * `Holder<Log>` rather than a `Log`. See the documentation for
- * [setLogger] for more details.
- *
- * Requires the `std` feature.
- *
- * # Errors
- *
- * An error is returned if a logger has already been set.
- *
- * [setLogger]: fn.setLogger.html
- */
-public fun setBoxedLogger(logger: Log): Result<Unit, SetLoggerError> = setLoggerInner({ Box.leak(Box.new(logger)) })
 
 /**
  * Sets the global logger to a `Log`.
