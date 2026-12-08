@@ -88,7 +88,7 @@ public open class Record(
     public open fun modulePathStatic(): String? =
         when (val matchVal = this.modulePath) {
             is MaybeStaticStr.Static -> {
-                val (s) = matchVal as MaybeStaticStr.Static
+                val (s) = matchVal
                 s
             }
             else -> null
@@ -105,7 +105,7 @@ public open class Record(
     public open fun fileStatic(): String? =
         when (val matchVal = this.file) {
             is MaybeStaticStr.Static -> {
-                val (s) = matchVal as MaybeStaticStr.Static
+                val (s) = matchVal
                 s
             }
             else -> null
