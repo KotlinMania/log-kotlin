@@ -178,7 +178,7 @@ public fun setLoggerRacy(logger: Log): Result<Unit, SetLoggerError> =
         }
         INITIALIZING -> {
             // This is just plain UB, since we were racing another initialization function
-            error("set_logger_racy must not be used with other initialization functions")
+            kotlin.error("set_logger_racy must not be used with other initialization functions")
         }
         else -> Result.Err<Unit, SetLoggerError>(SetLoggerError(Unit))
     }

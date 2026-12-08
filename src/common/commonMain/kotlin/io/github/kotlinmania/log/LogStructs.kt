@@ -136,7 +136,7 @@ public open class Record(
  * ```kotlin
  * import io.github.kotlinmania.rustlang.std.fmt.Arguments
  *
- * val record = Record.builder().args(Arguments("Error!")).level(Level.Error).target("myApp").file("server.rs").line(144).modulePath("server").build()
+ * val record = Record.builder().args(Arguments.fromStr("Error!")).level(Level.Error).target("myApp").file("server.rs").line(144).modulePath("server").build()
  * ```
  *
  * Alternatively, use [`MetadataBuilder`](struct.MetadataBuilder.html):
@@ -145,7 +145,7 @@ public open class Record(
  * import io.github.kotlinmania.rustlang.std.fmt.Arguments
  *
  * val errorMetadata = MetadataBuilder.new().target("myApp").level(Level.Error).build()
- * val record = Record.builder().metadata(errorMetadata).args(Arguments("Error!")).line(433).file("app.rs").modulePath("server").build()
+ * val record = Record.builder().metadata(errorMetadata).args(Arguments.fromStr("Error!")).line(433).file("app.rs").modulePath("server").build()
  * ```
  */
 public open class RecordBuilder(
@@ -243,7 +243,7 @@ public open class RecordBuilder(
          * [formatArgs]: https://doc.rust-lang.org/std/macro.formatArgs.html
          * [Metadata.builder.build]: struct.MetadataBuilder.html#method.build
          */
-        public fun new(): RecordBuilder = RecordBuilder(record = Record(args = Arguments(""), metadata = Metadata.builder().build(), modulePath = null, file = null, line = null))
+        public fun new(): RecordBuilder = RecordBuilder(record = Record(args = Arguments.fromStr(""), metadata = Metadata.builder().build(), modulePath = null, file = null, line = null))
 
         public fun default(): RecordBuilder = RecordBuilder.new()
     }
