@@ -114,7 +114,7 @@ public fun maxLevel(): LevelFilter {
  *
  *     public override fun flush() {}
  * }
- * var MY_LOGGER: MyLogger = MyLogger()
+ * val MY_LOGGER: MyLogger = MyLogger()
  * Log.setLogger(MY_LOGGER).unwrap()
  * Log.setMaxLevel(LevelFilter.Info)
  * info("hello log")

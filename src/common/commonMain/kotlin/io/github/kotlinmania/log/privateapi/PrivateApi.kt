@@ -16,14 +16,14 @@ public typealias Value = String
 /**
  * Types for the `kv` argument.
  */
-public interface KVs {
+internal interface KVs {
     public fun intoKvs(): List<Pair<String, Value>>?
 }
 
 // Types for the `kv` argument.
-public fun List<Pair<String, Value>>.intoKvs(): List<Pair<String, Value>>? = this
+internal fun List<Pair<String, Value>>.intoKvs(): List<Pair<String, Value>>? = this
 
-public fun Unit.intoKvs(): List<Pair<String, Value>>? = null
+internal fun Unit.intoKvs(): List<Pair<String, Value>>? = null
 
 // Log implementation.
 

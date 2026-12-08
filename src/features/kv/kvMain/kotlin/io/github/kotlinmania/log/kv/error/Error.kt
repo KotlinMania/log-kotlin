@@ -10,6 +10,8 @@ import io.github.kotlinmania.rustlang.core.result.Result
 public open class Error(
     public var inner: Inner,
 ) {
+    override fun toString(): String = "Error(inner=$inner)"
+
     public open fun fmt(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
         when (val matchVal = this.inner) {
             is Inner.Msg -> {

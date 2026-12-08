@@ -191,7 +191,7 @@ import io.github.kotlinmania.rustlang.core.result.Result
 // ```kotlin
 // import io.github.kotlinmania.rustlang.core.result.Result
 //
-// var LOGGER: SimpleLogger = SimpleLogger
+// val LOGGER: SimpleLogger = SimpleLogger
 // fun init(): Result<Unit, SetLoggerError> {
 //     return Log.setLogger(LOGGER).map({ Log.setMaxLevel(LevelFilter.Info) })
 // }

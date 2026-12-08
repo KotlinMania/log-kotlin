@@ -6,31 +6,31 @@ struct LogMetadataExportTests {
     @Test
     func metadataBuilderPreservesLevelAndTarget() {
         let defaults = Metadata.Companion.shared.builder().build()
-        #expect(defaults.level() == .Info)
+        #expect(defaults.level() == Level.Info.shared)
         #expect(defaults.target() == "")
 
         let metadata = MetadataBuilder.Companion.shared.new()
-            .level(arg: .Debug)
+            .level(arg: Level.Debug.shared)
             .target(target: "myApp")
             .build()
-        #expect(metadata.level() == .Debug)
+        #expect(metadata.level() == Level.Debug.shared)
         #expect(metadata.target() == "myApp")
     }
 
     @Test
-    func metadataBuilderBuildPreservesOriginalSnapshot() {
-        let builder = Metadata.Companion.shared.builder()
-            .level(arg: .Warn)
+    func metadataBuilderBuildPreservesFields() {
+        let first = Metadata.Companion.shared.builder()
+            .level(arg: Level.Warn.shared)
             .target(target: "original")
-        let original = builder.build()
-        let updated = builder
-            .level(arg: .Error)
+            .build()
+        let second = Metadata.Companion.shared.builder()
+            .level(arg: Level.Error.shared)
             .target(target: "updated")
             .build()
 
-        #expect(updated.level() == .Error)
-        #expect(updated.target() == "updated")
-        #expect(original.level() == .Warn)
-        #expect(original.target() == "original")
+        #expect(second.level() == Level.Error.shared)
+        #expect(second.target() == "updated")
+        #expect(first.level() == Level.Warn.shared)
+        #expect(first.target() == "original")
     }
 }

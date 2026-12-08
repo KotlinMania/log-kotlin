@@ -7,7 +7,7 @@ import io.github.kotlinmania.rustlang.core.sync.atomic.new
 // the STATE static which determines whether LOGGER has been initialized yet.
 public var LOGGER: Log = NopLogger()
 
-public var STATE: AtomicUsize = AtomicUsize.new(0)
+public val STATE: AtomicUsize = AtomicUsize.new(0)
 
 // There are three different states that we care about: the logger's
 // uninitialized, the logger's initializing (setLogger's been called but
@@ -18,13 +18,13 @@ public val INITIALIZING: Int = 1
 
 public val INITIALIZED: Int = 2
 
-public var MAX_LOG_LEVEL_FILTER: AtomicUsize = AtomicUsize.new(0)
+public val MAX_LOG_LEVEL_FILTER: AtomicUsize = AtomicUsize.new(0)
 
-public var LOG_LEVEL_NAMES: List<String> = listOf("OFF", "ERROR", "WARN", "INFO", "DEBUG", "TRACE")
+public val LOG_LEVEL_NAMES: List<String> = listOf("OFF", "ERROR", "WARN", "INFO", "DEBUG", "TRACE")
 
-public var SET_LOGGER_ERROR: String = "attempted to set a logger after the logging system was already initialized"
+public val SET_LOGGER_ERROR: String = "attempted to set a logger after the logging system was already initialized"
 
-public var LEVEL_PARSE_ERROR: String = "attempted to convert a string that doesn't match an existing log level"
+public val LEVEL_PARSE_ERROR: String = "attempted to convert a string that doesn't match an existing log level"
 
 /**
  * The statically resolved maximum log level.

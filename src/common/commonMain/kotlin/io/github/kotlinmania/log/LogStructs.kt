@@ -57,6 +57,8 @@ public open class Record(
 ) {
     public open fun clone(): Record = Record(metadata, args, modulePath, file, line)
 
+    override fun toString(): String = "Record(metadata=$metadata, args=$args, modulePath=$modulePath, file=$file, line=$line)"
+
     /**
      * The message body.
      */
@@ -151,6 +153,8 @@ public open class Record(
 public open class RecordBuilder(
     public var record: Record,
 ) {
+    override fun toString(): String = "RecordBuilder(record=$record)"
+
     /**
      * Set [`args`](struct.Record.html#method.args).
      */
@@ -290,6 +294,22 @@ public open class Metadata(
 ) {
     public open fun clone(): Metadata = Metadata(level, target)
 
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is Metadata) return false
+        if (this.level != other.level) return false
+        if (this.target != other.target) return false
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = this.level.hashCode()
+        result = 31 * result + this.target.hashCode()
+        return result
+    }
+
+    override fun toString(): String = "Metadata(level=$level, target=$target)"
+
     /**
      * The verbosity level of the message.
      */
@@ -325,6 +345,17 @@ public open class Metadata(
 public open class MetadataBuilder(
     public var metadata: Metadata,
 ) {
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is MetadataBuilder) return false
+        if (this.metadata != other.metadata) return false
+        return true
+    }
+
+    override fun hashCode(): Int = this.metadata.hashCode()
+
+    override fun toString(): String = "MetadataBuilder(metadata=$metadata)"
+
     /**
      * Setter for [`level`](struct.Metadata.html#method.level).
      */
@@ -402,6 +433,8 @@ public open class SetLoggerError(
             value = v
         }
 
+    override fun toString(): String = "SetLoggerError(value=$value)"
+
     public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> = run { fmt.append(SET_LOGGER_ERROR); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
 
     public companion object {
@@ -440,6 +473,17 @@ public open class ParseLevelError(
         set(v) {
             value = v
         }
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is ParseLevelError) return false
+        if (this.value != other.value) return false
+        return true
+    }
+
+    override fun hashCode(): Int = this.value.hashCode()
+
+    override fun toString(): String = "ParseLevelError(value=$value)"
 
     public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> = run { fmt.append(LEVEL_PARSE_ERROR); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
 

@@ -32,6 +32,17 @@ public open class Key(
 ) : ToKey, AsRef<String> {
     public open fun clone(): Key = Key(key)
 
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is Key) return false
+        if (this.key != other.key) return false
+        return true
+    }
+
+    override fun hashCode(): Int = this.key.hashCode()
+
+    override fun toString(): String = "Key(key=$key)"
+
     public override fun toKey(): Key = Key(key = this.key)
 
     /**
