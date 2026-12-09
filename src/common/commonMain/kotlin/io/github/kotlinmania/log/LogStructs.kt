@@ -138,7 +138,7 @@ public open class Record(
  * ```kotlin
  * import io.github.kotlinmania.rustlang.std.fmt.Arguments
  *
- * val record = Record.builder().args(Arguments.fromStr("Error!")).level(Level.Error).target("myApp").file("server.rs").line(144).modulePath("server").build()
+ * val record = Record.builder().args(Arguments.fromStr("Error!")).level(Level.Error).target("myApp").file("server.rs").line(144u).modulePath("server").build()
  * ```
  *
  * Alternatively, use [`MetadataBuilder`](struct.MetadataBuilder.html):
@@ -147,7 +147,7 @@ public open class Record(
  * import io.github.kotlinmania.rustlang.std.fmt.Arguments
  *
  * val errorMetadata = MetadataBuilder.new().target("myApp").level(Level.Error).build()
- * val record = Record.builder().metadata(errorMetadata).args(Arguments.fromStr("Error!")).line(433).file("app.rs").modulePath("server").build()
+ * val record = Record.builder().metadata(errorMetadata).args(Arguments.fromStr("Error!")).line(433u).file("app.rs").modulePath("server").build()
  * ```
  */
 public open class RecordBuilder(

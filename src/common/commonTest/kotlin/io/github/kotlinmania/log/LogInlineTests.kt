@@ -1,5 +1,6 @@
 package io.github.kotlinmania.log
 
+import io.github.kotlinmania.rustlang.core.fmt.Arguments
 import io.github.kotlinmania.rustlang.core.result.Result
 
 // A lightweight logging facade.
@@ -491,7 +492,7 @@ public class LogInlineTests {
         val target = "myApp"
         val metadata = MetadataBuilder.new().target(target).build()
         val fmtArgs = "hello"
-        val recordTest = RecordBuilder.new().args(fmtArgs).metadata(metadata).modulePath("foo").file("bar").line(30).build()
+        val recordTest = RecordBuilder.new().args(Arguments.fromStr(fmtArgs)).metadata(metadata).modulePath("foo").file("bar").line(30u).build()
         check(recordTest.metadata().target() == "myApp")
         check(recordTest.modulePath() == "foo")
         check(recordTest.file() == "bar")
@@ -503,7 +504,7 @@ public class LogInlineTests {
         val target = "myApp"
         val metadata = Metadata.builder().target(target).build()
         val fmtArgs = "hello"
-        val recordTest = Record.builder().args(fmtArgs).metadata(metadata).modulePath("foo").file("bar").line(30).build()
+        val recordTest = Record.builder().args(Arguments.fromStr(fmtArgs)).metadata(metadata).modulePath("foo").file("bar").line(30u).build()
         check(recordTest.target() == "myApp")
         check(recordTest.modulePath() == "foo")
         check(recordTest.file() == "bar")
@@ -513,7 +514,7 @@ public class LogInlineTests {
     @kotlin.test.Test
     public fun testRecordCompleteBuilder() {
         val target = "myApp"
-        val recordTest = Record.builder().modulePath("foo").file("bar").line(30).target(target).level(Level.Error).build()
+        val recordTest = Record.builder().modulePath("foo").file("bar").line(30u).target(target).level(Level.Error).build()
         check(recordTest.target() == "myApp")
         check(recordTest.level() == Level.Error)
         check(recordTest.modulePath() == "foo")
