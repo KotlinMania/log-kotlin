@@ -51,7 +51,13 @@ internal fun <L : Log> logImpl(logger: L, args: Arguments, level: Level, tupleAr
         error("key-value support is experimental and must be enabled using the `kv` feature")
     }
     val builder = Record.builder()
-    builder.args(args).level(level).target(target).modulePathStatic(modulePath).fileStatic(loc.file()).line(loc.line())
+    builder
+        .args(args)
+        .level(level)
+        .target(target)
+        .modulePathStatic(modulePath)
+        .fileStatic(loc.file())
+        .line(loc.line())
     logger.log(builder.build())
 }
 
@@ -59,6 +65,13 @@ public fun <K, L> log(logger: L, args: Arguments, level: Level, targetModulePath
     logImpl(logger, args, level, targetModulePathAndLoc, intoKvsKFn(kvs))
 }
 
-public fun <L : Log> enabled(logger: L, level: Level, target: String): Boolean = logger.enabled(Metadata.builder().level(level).target(target).build())
+public fun <L : Log> enabled(logger: L, level: Level, target: String): Boolean =
+    logger.enabled(
+        Metadata
+            .builder()
+            .level(level)
+            .target(target)
+            .build(),
+    )
 
 public fun loc(): Location = Location.caller()

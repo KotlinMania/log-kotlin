@@ -1,13 +1,9 @@
 package io.github.kotlinmania.log
 
 import io.github.kotlinmania.rustlang.core.char.methods.eqIgnoreAsciiCase
-import io.github.kotlinmania.rustlang.core.cmp.Ordering.Equal
-import io.github.kotlinmania.rustlang.core.cmp.Ordering.Greater
-import io.github.kotlinmania.rustlang.core.cmp.Ordering.Less
 import io.github.kotlinmania.rustlang.core.mem.kmCompareValues
 import io.github.kotlinmania.rustlang.core.num.saturatingSub
 import io.github.kotlinmania.rustlang.core.result.Result
-import io.github.kotlinmania.rustlang.core.sync.atomic.Ordering
 
 /**
  * An enum representing the available verbosity levels of the logger.
@@ -30,24 +26,28 @@ public sealed class Level(
      * Designates very serious errors.
      */
     public data object Error : Level(1)
+
     /**
      * The "warn" level.
      *
      * Designates hazardous situations.
      */
     public data object Warn : Level(Error.value + 1)
+
     /**
      * The "info" level.
      *
      * Designates useful information.
      */
     public data object Info : Level(Warn.value + 1)
+
     /**
      * The "debug" level.
      *
      * Designates lower priority information.
      */
     public data object Debug : Level(Info.value + 1)
+
     /**
      * The "trace" level.
      *
@@ -75,9 +75,20 @@ public sealed class Level(
 
     public open fun eq(other: LevelFilter): Boolean = this.toInt() == other.toInt()
 
-    public open fun partialCmp(other: LevelFilter): io.github.kotlinmania.rustlang.core.cmp.Ordering? = kmCompareValues((this.toInt()), (other.toInt())).let { cmpSign -> when { cmpSign < 0 -> io.github.kotlinmania.rustlang.core.cmp.Ordering.Less; cmpSign > 0 -> io.github.kotlinmania.rustlang.core.cmp.Ordering.Greater; else -> io.github.kotlinmania.rustlang.core.cmp.Ordering.Equal } }
+    public open fun partialCmp(other: LevelFilter): io.github.kotlinmania.rustlang.core.cmp.Ordering? =
+        kmCompareValues((this.toInt()), (other.toInt())).let { cmpSign ->
+            when {
+                cmpSign < 0 -> io.github.kotlinmania.rustlang.core.cmp.Ordering.Less
+                cmpSign > 0 -> io.github.kotlinmania.rustlang.core.cmp.Ordering.Greater
+                else -> io.github.kotlinmania.rustlang.core.cmp.Ordering.Equal
+            }
+        }
 
-    public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> = run { fmt.append(this.asStr()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+    public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
+        run {
+            fmt.append(this.asStr())
+            Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+        }
 
     /**
      * Converts the `Level` to the equivalent `LevelFilter`.
@@ -109,7 +120,7 @@ public sealed class Level(
      */
     public open fun incrementSeverity(): Level {
         val current = this.toInt()
-        return run { val optRecv0 = Level.fromUsize(current + 1); val optDefault0 = this; optRecv0 ?: optDefault0 }
+        return (Level.fromUsize(current + 1) ?: this)
     }
 
     /**
@@ -130,10 +141,15 @@ public sealed class Level(
      */
     public open fun decrementSeverity(): Level {
         val current = this.toInt()
-        return run { val optRecv1 = Level.fromUsize(current.saturatingSub(1)); val optDefault1 = this; optRecv1 ?: optDefault1 }
+        return (Level.fromUsize(current.saturatingSub(1)) ?: this)
     }
 
-    public open operator fun compareTo(other: LevelFilter): Int = when (this.partialCmp(other)) { io.github.kotlinmania.rustlang.core.cmp.Ordering.Less -> -1; io.github.kotlinmania.rustlang.core.cmp.Ordering.Greater -> 1; else -> 0 }
+    public open operator fun compareTo(other: LevelFilter): Int =
+        when (this.partialCmp(other)) {
+            io.github.kotlinmania.rustlang.core.cmp.Ordering.Less -> -1
+            io.github.kotlinmania.rustlang.core.cmp.Ordering.Greater -> 1
+            else -> 0
+        }
 
     final override fun toString(): String = StringBuilder().also { this.fmt(it) }.toString()
 
@@ -201,22 +217,27 @@ public sealed class LevelFilter {
      * A level lower than all log levels.
      */
     public data object Off : LevelFilter()
+
     /**
      * Corresponds to the `Error` log level.
      */
     public data object Error : LevelFilter()
+
     /**
      * Corresponds to the `Warn` log level.
      */
     public data object Warn : LevelFilter()
+
     /**
      * Corresponds to the `Info` log level.
      */
     public data object Info : LevelFilter()
+
     /**
      * Corresponds to the `Debug` log level.
      */
     public data object Debug : LevelFilter()
+
     /**
      * Corresponds to the `Trace` log level.
      */
@@ -252,9 +273,20 @@ public sealed class LevelFilter {
 
     public open fun eq(other: Level): Boolean = other.eq(this)
 
-    public open fun partialCmp(other: Level): io.github.kotlinmania.rustlang.core.cmp.Ordering? = kmCompareValues((this.toInt()), (other.toInt())).let { cmpSign -> when { cmpSign < 0 -> io.github.kotlinmania.rustlang.core.cmp.Ordering.Less; cmpSign > 0 -> io.github.kotlinmania.rustlang.core.cmp.Ordering.Greater; else -> io.github.kotlinmania.rustlang.core.cmp.Ordering.Equal } }
+    public open fun partialCmp(other: Level): io.github.kotlinmania.rustlang.core.cmp.Ordering? =
+        kmCompareValues((this.toInt()), (other.toInt())).let { cmpSign ->
+            when {
+                cmpSign < 0 -> io.github.kotlinmania.rustlang.core.cmp.Ordering.Less
+                cmpSign > 0 -> io.github.kotlinmania.rustlang.core.cmp.Ordering.Greater
+                else -> io.github.kotlinmania.rustlang.core.cmp.Ordering.Equal
+            }
+        }
 
-    public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> = run { fmt.append(this.asStr()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+    public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
+        run {
+            fmt.append(this.asStr())
+            Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+        }
 
     /**
      * Converts `self` to the equivalent `Level`.
@@ -288,7 +320,7 @@ public sealed class LevelFilter {
      */
     public open fun incrementSeverity(): LevelFilter {
         val current = this.toInt()
-        return run { val optRecv2 = LevelFilter.fromUsize(current + 1); val optDefault2 = this; optRecv2 ?: optDefault2 }
+        return (LevelFilter.fromUsize(current + 1) ?: this)
     }
 
     /**
@@ -310,10 +342,15 @@ public sealed class LevelFilter {
      */
     public open fun decrementSeverity(): LevelFilter {
         val current = this.toInt()
-        return run { val optRecv3 = LevelFilter.fromUsize(current.saturatingSub(1)); val optDefault3 = this; optRecv3 ?: optDefault3 }
+        return (LevelFilter.fromUsize(current.saturatingSub(1)) ?: this)
     }
 
-    public open operator fun compareTo(other: Level): Int = when (this.partialCmp(other)) { io.github.kotlinmania.rustlang.core.cmp.Ordering.Less -> -1; io.github.kotlinmania.rustlang.core.cmp.Ordering.Greater -> 1; else -> 0 }
+    public open operator fun compareTo(other: Level): Int =
+        when (this.partialCmp(other)) {
+            io.github.kotlinmania.rustlang.core.cmp.Ordering.Less -> -1
+            io.github.kotlinmania.rustlang.core.cmp.Ordering.Greater -> 1
+            else -> 0
+        }
 
     final override fun toString(): String = StringBuilder().also { this.fmt(it) }.toString()
 
@@ -368,8 +405,12 @@ public sealed class LevelFilter {
 }
 
 public sealed class MaybeStaticStr {
-    public data class Static(public var value: String) : MaybeStaticStr()
-    public data class Borrowed(public var value: String) : MaybeStaticStr()
+    public data class Static(
+        public var value: String,
+    ) : MaybeStaticStr()
+    public data class Borrowed(
+        public var value: String,
+    ) : MaybeStaticStr()
 
     public fun rustEquals(other: MaybeStaticStr): Boolean = this == other
 

@@ -14,7 +14,10 @@ public open class Error(
         when (val matchVal = this.inner) {
             is Inner.Msg -> {
                 val (msg) = matchVal
-                run { f.append(msg); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append(msg)
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
             Inner.Fmt -> io.github.kotlinmania.rustlang.core.fmt.Error().fmt(f)
         }
@@ -32,6 +35,8 @@ public open class Error(
 }
 
 public sealed class Inner {
-    public data class Msg(public var value: String) : Inner()
+    public data class Msg(
+        public var value: String,
+    ) : Inner()
     public data object Fmt : Inner()
 }

@@ -29,9 +29,8 @@ public fun String.toKey(): Key = Key.fromStr(this)
 public open class Key(
     // NOTE: This may become `Cow<String>`
     public var key: String,
-) :
-    ToKey,
-    AsRef<String> {
+) : ToKey,
+        AsRef<String> {
     public open fun clone(): Key = Key(key)
 
     override fun equals(other: Any?): Boolean {
@@ -66,7 +65,11 @@ public open class Key(
         return this.key
     }
 
-    public open fun fmt(f: StringBuilder): Result<Unit, Error> = run { f.append(this.key); Result.Ok<Unit, Error>(Unit) }
+    public open fun fmt(f: StringBuilder): Result<Unit, Error> =
+        run {
+            f.append(this.key)
+            Result.Ok<Unit, Error>(Unit)
+        }
 
     public override fun asRef(): String = this.asStr()
 

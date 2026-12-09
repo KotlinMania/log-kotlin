@@ -1,6 +1,5 @@
 package io.github.kotlinmania.log
 
-import io.github.kotlinmania.rustlang.core.clone.clone
 import io.github.kotlinmania.rustlang.core.fmt.Arguments
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
 import io.github.kotlinmania.rustlang.core.mem.TypeLayout
@@ -433,7 +432,11 @@ public open class SetLoggerError(
             value = v
         }
 
-    public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> = run { fmt.append(SET_LOGGER_ERROR); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+    public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
+        run {
+            fmt.append(SET_LOGGER_ERROR)
+            Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+        }
 
     override fun toString(): String = StringBuilder().also { this.fmt(it) }.toString()
 
@@ -483,7 +486,11 @@ public open class ParseLevelError(
 
     override fun hashCode(): Int = this.value.hashCode()
 
-    public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> = run { fmt.append(LEVEL_PARSE_ERROR); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+    public open fun fmt(fmt: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
+        run {
+            fmt.append(LEVEL_PARSE_ERROR)
+            Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+        }
 
     override fun toString(): String = StringBuilder().also { this.fmt(it) }.toString()
 

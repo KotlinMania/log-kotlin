@@ -132,9 +132,17 @@ public open class Value(
      */
     public open fun visit(visitor: VisitValue): Result<Unit, Error> = Inner.visit(this.inner, visitor)
 
-    public open fun fmt(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> = run { f.append((this.inner).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+    public open fun fmt(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
+        run {
+            f.append((this.inner).toString())
+            Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+        }
 
-    public open fun fmtDisplay(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> = run { f.append((this.inner).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+    public open fun fmtDisplay(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
+        run {
+            f.append((this.inner).toString())
+            Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+        }
 
     /**
      * Try convert this value into a `ULong`.
@@ -470,104 +478,190 @@ public interface VisitValue {
 
 public sealed class Inner {
     public data object None : Inner()
-    public data class Bool(public var value: Boolean) : Inner()
-    public data class Str(public var value: String) : Inner()
-    public data class Char(public var value: kotlin.Char) : Inner()
-    public data class I64(public var value: Long) : Inner()
-    public data class U64(public var value: ULong) : Inner()
-    public data class F64(public var value: Double) : Inner()
-    public data class I128(public var value: I128) : Inner()
-    public data class U128(public var value: U128) : Inner()
-    public data class Debug(public var value: Any) : Inner()
-    public data class Display(public var value: Any) : Inner()
+    public data class Bool(
+        public var value: Boolean,
+    ) : Inner()
+    public data class Str(
+        public var value: String,
+    ) : Inner()
+    public data class Char(
+        public var value: kotlin.Char,
+    ) : Inner()
+    public data class I64(
+        public var value: Long,
+    ) : Inner()
+    public data class U64(
+        public var value: ULong,
+    ) : Inner()
+    public data class F64(
+        public var value: Double,
+    ) : Inner()
+    public data class I128(
+        public var value: I128,
+    ) : Inner()
+    public data class U128(
+        public var value: U128,
+    ) : Inner()
+    public data class Debug(
+        public var value: Any,
+    ) : Inner()
+    public data class Display(
+        public var value: Any,
+    ) : Inner()
 
     public open fun fmt(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
         when (this) {
-            Inner.None -> run { f.append((null).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+            Inner.None -> run {
+                f.append((null).toString())
+                Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+            }
             is Inner.Bool -> {
                 val (v) = this
-                run { f.append((v).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append((v).toString())
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
             is Inner.Str -> {
                 val (v1) = this
-                run { f.append(v1); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append(v1)
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
             is Inner.Char -> {
                 val (v2) = this
-                run { f.append((v2).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append((v2).toString())
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
             is Inner.I64 -> {
                 val (v3) = this
-                run { f.append((v3).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append((v3).toString())
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
             is Inner.U64 -> {
                 val (v4) = this
-                run { f.append((v4).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append((v4).toString())
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
             is Inner.F64 -> {
                 val (v5) = this
-                run { f.append((v5).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append((v5).toString())
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
             is Inner.I128 -> {
                 val (v6) = this
-                run { f.append((v6).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append((v6).toString())
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
             is Inner.U128 -> {
                 val (v7) = this
-                run { f.append((v7).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append((v7).toString())
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
             is Inner.Debug -> {
                 val (v8) = this
-                run { f.append((v8).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append((v8).toString())
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
             is Inner.Display -> {
                 val (v9) = this
-                run { f.append((v9).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append((v9).toString())
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
         }
 
     public open fun fmtDisplay(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
         when (this) {
-            Inner.None -> run { f.append((null).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+            Inner.None -> run {
+                f.append((null).toString())
+                Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+            }
             is Inner.Bool -> {
                 val (v) = this
-                run { f.append((v).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append((v).toString())
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
             is Inner.Str -> {
                 val (v1) = this
-                run { f.append(v1); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append(v1)
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
             is Inner.Char -> {
                 val (v2) = this
-                run { f.append((v2).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append((v2).toString())
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
             is Inner.I64 -> {
                 val (v3) = this
-                run { f.append((v3).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append((v3).toString())
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
             is Inner.U64 -> {
                 val (v4) = this
-                run { f.append((v4).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append((v4).toString())
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
             is Inner.F64 -> {
                 val (v5) = this
-                run { f.append((v5).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append((v5).toString())
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
             is Inner.I128 -> {
                 val (v6) = this
-                run { f.append((v6).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append((v6).toString())
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
             is Inner.U128 -> {
                 val (v7) = this
-                run { f.append((v7).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append((v7).toString())
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
             is Inner.Debug -> {
                 val (v8) = this
-                run { f.append((v8).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append((v8).toString())
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
             is Inner.Display -> {
                 val (v9) = this
-                run { f.append((v9).toString()); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+                run {
+                    f.append((v9).toString())
+                    Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit)
+                }
             }
         }
 

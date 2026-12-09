@@ -511,7 +511,12 @@ public class LogInlineTests {
     @kotlin.test.Test
     public fun testMetadataBuilder() {
         val target = "myApp"
-        val metadataTest = MetadataBuilder.new().level(Level.Debug).target(target).build()
+        val metadataTest =
+            MetadataBuilder
+                .new()
+                .level(Level.Debug)
+                .target(target)
+                .build()
         check(metadataTest.level() == Level.Debug)
         check(metadataTest.target() == "myApp")
     }
@@ -519,7 +524,12 @@ public class LogInlineTests {
     @kotlin.test.Test
     public fun testMetadataConvenienceBuilder() {
         val target = "myApp"
-        val metadataTest = Metadata.builder().level(Level.Debug).target(target).build()
+        val metadataTest =
+            Metadata
+                .builder()
+                .level(Level.Debug)
+                .target(target)
+                .build()
         check(metadataTest.level() == Level.Debug)
         check(metadataTest.target() == "myApp")
     }
@@ -529,7 +539,15 @@ public class LogInlineTests {
         val target = "myApp"
         val metadata = MetadataBuilder.new().target(target).build()
         val fmtArgs = "hello"
-        val recordTest = RecordBuilder.new().args(Arguments.fromStr(fmtArgs)).metadata(metadata).modulePath("foo").file("bar").line(30u).build()
+        val recordTest =
+            RecordBuilder
+                .new()
+                .args(Arguments.fromStr(fmtArgs))
+                .metadata(metadata)
+                .modulePath("foo")
+                .file("bar")
+                .line(30u)
+                .build()
         check(recordTest.metadata().target() == "myApp")
         check(recordTest.modulePath() == "foo")
         check(recordTest.file() == "bar")
@@ -541,7 +559,15 @@ public class LogInlineTests {
         val target = "myApp"
         val metadata = Metadata.builder().target(target).build()
         val fmtArgs = "hello"
-        val recordTest = Record.builder().args(Arguments.fromStr(fmtArgs)).metadata(metadata).modulePath("foo").file("bar").line(30u).build()
+        val recordTest =
+            Record
+                .builder()
+                .args(Arguments.fromStr(fmtArgs))
+                .metadata(metadata)
+                .modulePath("foo")
+                .file("bar")
+                .line(30u)
+                .build()
         check(recordTest.target() == "myApp")
         check(recordTest.modulePath() == "foo")
         check(recordTest.file() == "bar")
@@ -551,7 +577,15 @@ public class LogInlineTests {
     @kotlin.test.Test
     public fun testRecordCompleteBuilder() {
         val target = "myApp"
-        val recordTest = Record.builder().modulePath("foo").file("bar").line(30u).target(target).level(Level.Error).build()
+        val recordTest =
+            Record
+                .builder()
+                .modulePath("foo")
+                .file("bar")
+                .line(30u)
+                .target(target)
+                .level(Level.Error)
+                .build()
         check(recordTest.target() == "myApp")
         check(recordTest.level() == Level.Error)
         check(recordTest.modulePath() == "foo")

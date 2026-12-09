@@ -138,7 +138,6 @@ internal fun setLoggerInner(makeLogger: () -> Log): Result<Unit, SetLoggerError>
                 Result.Ok<Unit, SetLoggerError>(Unit)
             }
             matchVal is Result.Err && matchVal.errValue() == INITIALIZING -> {
-                val Initializing = matchVal.errValue()
                 while (STATE.load(Ordering.Relaxed) == INITIALIZING) {
                     kmSpinLoopHint()
                 }

@@ -108,7 +108,11 @@ public class ValueInlineTests {
         for (v in bool()) {
             check(v.toBool() != null)
         }
-        for (v1 in unsigned().chain(signed()).chain(float()).chain(str()).chain(char())) {
+        for (v1 in unsigned()
+            .chain(signed())
+            .chain(float())
+            .chain(str())
+            .chain(char())) {
             check(v1.toBool() == null)
         }
     }
@@ -118,7 +122,11 @@ public class ValueInlineTests {
         for (v in char()) {
             check(v.toChar() != null)
         }
-        for (v1 in unsigned().chain(signed()).chain(float()).chain(str()).chain(bool())) {
+        for (v1 in unsigned()
+            .chain(signed())
+            .chain(float())
+            .chain(str())
+            .chain(bool())) {
             check(v1.toChar() == null)
         }
     }
