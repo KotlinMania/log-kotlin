@@ -4,6 +4,7 @@ import io.github.kotlinmania.rustlang.core.char.methods.eqIgnoreAsciiCase
 import io.github.kotlinmania.rustlang.core.cmp.Ordering.Equal
 import io.github.kotlinmania.rustlang.core.cmp.Ordering.Greater
 import io.github.kotlinmania.rustlang.core.cmp.Ordering.Less
+import io.github.kotlinmania.rustlang.core.fmt.fmt
 import io.github.kotlinmania.rustlang.core.mem.kmCompareValues
 import io.github.kotlinmania.rustlang.core.num.saturatingSub
 import io.github.kotlinmania.rustlang.core.result.Result
@@ -134,6 +135,14 @@ public sealed class Level(
     }
 
     public open operator fun compareTo(other: LevelFilter): Int = when (this.partialCmp(other)) { io.github.kotlinmania.rustlang.core.cmp.Ordering.Less -> -1; io.github.kotlinmania.rustlang.core.cmp.Ordering.Greater -> 1; else -> 0 }
+
+    final override fun toString(): String = StringBuilder().also { this.fmt(it) }.toString()
+
+    final override fun equals(other: Any?): Boolean =
+        when (other) {
+            is LevelFilter -> this.eq(other)
+            else -> super.equals(other)
+        }
 
     public companion object {
         public fun fromStr(level: String): Result<Level, ParseLevelError> {
@@ -306,6 +315,14 @@ public sealed class LevelFilter {
     }
 
     public open operator fun compareTo(other: Level): Int = when (this.partialCmp(other)) { io.github.kotlinmania.rustlang.core.cmp.Ordering.Less -> -1; io.github.kotlinmania.rustlang.core.cmp.Ordering.Greater -> 1; else -> 0 }
+
+    final override fun toString(): String = StringBuilder().also { this.fmt(it) }.toString()
+
+    final override fun equals(other: Any?): Boolean =
+        when (other) {
+            is Level -> this.eq(other)
+            else -> super.equals(other)
+        }
 
     public companion object {
         public fun fromStr(level: String): Result<LevelFilter, ParseLevelError> {

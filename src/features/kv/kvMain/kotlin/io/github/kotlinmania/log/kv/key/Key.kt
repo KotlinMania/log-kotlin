@@ -29,7 +29,9 @@ public fun String.toKey(): Key = Key.fromStr(this)
 public open class Key(
     // NOTE: This may become `Cow<String>`
     public var key: String,
-) : ToKey, AsRef<String> {
+) :
+    ToKey,
+    AsRef<String> {
     public open fun clone(): Key = Key(key)
 
     override fun equals(other: Any?): Boolean {
@@ -40,8 +42,6 @@ public open class Key(
     }
 
     override fun hashCode(): Int = this.key.hashCode()
-
-    override fun toString(): String = "Key(key=$key)"
 
     public override fun toKey(): Key = Key(key = this.key)
 
@@ -71,6 +71,8 @@ public open class Key(
     public override fun asRef(): String = this.asStr()
 
     public open fun borrow(): String = this.asStr()
+
+    override fun toString(): String = StringBuilder().also { this.fmt(it) }.toString()
 
     public companion object {
         // Part of the public API now.

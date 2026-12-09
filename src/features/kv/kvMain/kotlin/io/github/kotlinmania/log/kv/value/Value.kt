@@ -5,6 +5,7 @@ import io.github.kotlinmania.log.kv.error.Error
 import io.github.kotlinmania.rustlang.core.clone.clone
 import io.github.kotlinmania.rustlang.core.convert.num.from
 import io.github.kotlinmania.rustlang.core.convert.num.tryFrom
+import io.github.kotlinmania.rustlang.core.fmt.fmt
 import io.github.kotlinmania.rustlang.core.num.nonzero.NonZeroI128
 import io.github.kotlinmania.rustlang.core.num.nonzero.NonZeroI16
 import io.github.kotlinmania.rustlang.core.num.nonzero.NonZeroI32
@@ -175,6 +176,8 @@ public open class Value(
      * Try to convert this value into a borrowed string.
      */
     public open fun toBorrowedStr(): String? = this.inner.toBorrowedStr()
+
+    override fun toString(): String = StringBuilder().also { this.fmt(it) }.toString()
 
     public companion object {
         /**
@@ -709,6 +712,8 @@ public sealed class Inner {
             }
             else -> null
         }
+
+    final override fun toString(): String = StringBuilder().also { this.fmt(it) }.toString()
 
     public companion object {
         public fun from(arg0: Unit): Inner = Inner.None

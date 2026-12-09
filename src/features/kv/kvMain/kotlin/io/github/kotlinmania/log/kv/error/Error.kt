@@ -10,8 +10,6 @@ import io.github.kotlinmania.rustlang.core.result.Result
 public open class Error(
     public var inner: Inner,
 ) {
-    override fun toString(): String = "Error(inner=$inner)"
-
     public open fun fmt(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> =
         when (val matchVal = this.inner) {
             is Inner.Msg -> {
@@ -20,6 +18,8 @@ public open class Error(
             }
             Inner.Fmt -> io.github.kotlinmania.rustlang.core.fmt.Error().fmt(f)
         }
+
+    override fun toString(): String = StringBuilder().also { this.fmt(it) }.toString()
 
     public companion object {
         /**

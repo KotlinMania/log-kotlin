@@ -31,14 +31,14 @@ public fun <S> Level.serialize(serializer: S): Result<Ok, Error> where S : Seria
 
 public fun <D> deserializeLevel(deserializer: D): Result<Level, Error> where D : Deserializer {
     open class LevelIdentifier : Visitor, DeserializeSeed {
-        public open fun expecting(formatter: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> = run { formatter.append("log level"); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+        public override fun expecting(formatter: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> = run { formatter.append("log level"); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
 
-        public open fun <E> visitU64(v: ULong): Result<Level, E> where E : Error {
+        public override fun <E> visitU64(v: ULong): Result<Level, E> where E : Error {
             val variant = when (val tryResult = (((LOG_LEVEL_NAMES).subList(1, (LOG_LEVEL_NAMES).size)).getOrNull(v.toInt())?.let { Result.Ok<String, E>(it) } ?: Result.Err<String, E>(Error.invalidValue(Unexpected.Unsigned(v), this)))) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<Level, E>(tryResult.errValue()) }
             return this.visitStr(variant)
         }
 
-        public open fun <E> visitStr(s: String): Result<Level, E> where E : Error {
+        public override fun <E> visitStr(s: String): Result<Level, E> where E : Error {
             // Case-insensitive.
             return FromStr.fromStr(s).mapErr({ Error.unknownVariant(s, ((LOG_LEVEL_NAMES).subList(1, (LOG_LEVEL_NAMES).size))) })
         }
@@ -51,7 +51,7 @@ public fun <D> deserializeLevel(deserializer: D): Result<Level, Error> where D :
         public open fun <D> deserialize(deserializer1: D): Result<Level, Error> where D : Deserializer = deserializer1.deserializeIdentifier(LevelIdentifier())
     }
     open class LevelEnum : Visitor {
-        public open fun expecting(formatter: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> = run { formatter.append("log level"); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+        public override fun expecting(formatter: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> = run { formatter.append("log level"); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
 
         public open fun <A> visitEnum(value: A): Result<Level, Error> where A : EnumAccess {
             val (level, variant) = when (val tryResult = value.variantSeed(LevelIdentifier())) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<Level, Error>(tryResult.errValue()) }
@@ -75,14 +75,14 @@ public fun <S> LevelFilter.serialize(serializer: S): Result<Ok, Error> where S :
 
 public fun <D> deserializeLevelFilter(deserializer: D): Result<LevelFilter, Error> where D : Deserializer {
     open class LevelFilterIdentifier : Visitor, DeserializeSeed {
-        public open fun expecting(formatter: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> = run { formatter.append("log level filter"); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+        public override fun expecting(formatter: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> = run { formatter.append("log level filter"); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
 
-        public open fun <E> visitU64(v: ULong): Result<LevelFilter, E> where E : Error {
+        public override fun <E> visitU64(v: ULong): Result<LevelFilter, E> where E : Error {
             val variant = when (val tryResult = (LOG_LEVEL_NAMES.getOrNull(v.toInt())?.let { Result.Ok<String, E>(it) } ?: Result.Err<String, E>(Error.invalidValue(Unexpected.Unsigned(v), this)))) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<LevelFilter, E>(tryResult.errValue()) }
             return this.visitStr(variant)
         }
 
-        public open fun <E> visitStr(s: String): Result<LevelFilter, E> where E : Error {
+        public override fun <E> visitStr(s: String): Result<LevelFilter, E> where E : Error {
             // Case-insensitive.
             return FromStr.fromStr(s).mapErr({ Error.unknownVariant(s, LOG_LEVEL_NAMES) })
         }
@@ -95,7 +95,7 @@ public fun <D> deserializeLevelFilter(deserializer: D): Result<LevelFilter, Erro
         public open fun <D> deserialize(deserializer1: D): Result<LevelFilter, Error> where D : Deserializer = deserializer1.deserializeIdentifier(LevelFilterIdentifier())
     }
     open class LevelFilterEnum : Visitor {
-        public open fun expecting(formatter: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> = run { formatter.append("log level filter"); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
+        public override fun expecting(formatter: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> = run { formatter.append("log level filter"); Result.Ok<Unit, io.github.kotlinmania.rustlang.core.fmt.Error>(Unit) }
 
         public open fun <A> visitEnum(value: A): Result<LevelFilter, Error> where A : EnumAccess {
             val (levelFilter, variant) = when (val tryResult = value.variantSeed(LevelFilterIdentifier())) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<LevelFilter, Error>(tryResult.errValue()) }
