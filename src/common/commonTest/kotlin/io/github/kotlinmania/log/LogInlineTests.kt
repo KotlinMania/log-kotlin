@@ -310,17 +310,17 @@ import io.github.kotlinmania.rustlang.core.result.Result
 public class LogInlineTests {
     @kotlin.test.Test
     public fun testLevelfilterFromStr() {
-        val tests = listOf(Pair("off", Result.Ok(LevelFilter.Off)), Pair("error", Result.Ok(LevelFilter.Error)), Pair("warn", Result.Ok(LevelFilter.Warn)), Pair("info", Result.Ok(LevelFilter.Info)), Pair("debug", Result.Ok(LevelFilter.Debug)), Pair("trace", Result.Ok(LevelFilter.Trace)), Pair("OFF", Result.Ok(LevelFilter.Off)), Pair("ERROR", Result.Ok(LevelFilter.Error)), Pair("WARN", Result.Ok(LevelFilter.Warn)), Pair("INFO", Result.Ok(LevelFilter.Info)), Pair("DEBUG", Result.Ok(LevelFilter.Debug)), Pair("TRACE", Result.Ok(LevelFilter.Trace)), Pair("asdf", Result.Err(ParseLevelError(Unit))))
+        val tests = listOf(Pair("off", Result.Ok<LevelFilter, ParseLevelError>(LevelFilter.Off)), Pair("error", Result.Ok<LevelFilter, ParseLevelError>(LevelFilter.Error)), Pair("warn", Result.Ok<LevelFilter, ParseLevelError>(LevelFilter.Warn)), Pair("info", Result.Ok<LevelFilter, ParseLevelError>(LevelFilter.Info)), Pair("debug", Result.Ok<LevelFilter, ParseLevelError>(LevelFilter.Debug)), Pair("trace", Result.Ok<LevelFilter, ParseLevelError>(LevelFilter.Trace)), Pair("OFF", Result.Ok<LevelFilter, ParseLevelError>(LevelFilter.Off)), Pair("ERROR", Result.Ok<LevelFilter, ParseLevelError>(LevelFilter.Error)), Pair("WARN", Result.Ok<LevelFilter, ParseLevelError>(LevelFilter.Warn)), Pair("INFO", Result.Ok<LevelFilter, ParseLevelError>(LevelFilter.Info)), Pair("DEBUG", Result.Ok<LevelFilter, ParseLevelError>(LevelFilter.Debug)), Pair("TRACE", Result.Ok<LevelFilter, ParseLevelError>(LevelFilter.Trace)), Pair("asdf", Result.Err<LevelFilter, ParseLevelError>(ParseLevelError(Unit))))
         for ((s, expected) in tests) {
-            check(expected == s.parse())
+            check((expected).rustEquals(LevelFilter.fromStr(s)))
         }
     }
 
     @kotlin.test.Test
     public fun testLevelFromStr() {
-        val tests = listOf(Pair("OFF", Result.Err(ParseLevelError(Unit))), Pair("error", Result.Ok(Level.Error)), Pair("warn", Result.Ok(Level.Warn)), Pair("info", Result.Ok(Level.Info)), Pair("debug", Result.Ok(Level.Debug)), Pair("trace", Result.Ok(Level.Trace)), Pair("ERROR", Result.Ok(Level.Error)), Pair("WARN", Result.Ok(Level.Warn)), Pair("INFO", Result.Ok(Level.Info)), Pair("DEBUG", Result.Ok(Level.Debug)), Pair("TRACE", Result.Ok(Level.Trace)), Pair("asdf", Result.Err(ParseLevelError(Unit))))
+        val tests = listOf(Pair("OFF", Result.Err<Level, ParseLevelError>(ParseLevelError(Unit))), Pair("error", Result.Ok<Level, ParseLevelError>(Level.Error)), Pair("warn", Result.Ok<Level, ParseLevelError>(Level.Warn)), Pair("info", Result.Ok<Level, ParseLevelError>(Level.Info)), Pair("debug", Result.Ok<Level, ParseLevelError>(Level.Debug)), Pair("trace", Result.Ok<Level, ParseLevelError>(Level.Trace)), Pair("ERROR", Result.Ok<Level, ParseLevelError>(Level.Error)), Pair("WARN", Result.Ok<Level, ParseLevelError>(Level.Warn)), Pair("INFO", Result.Ok<Level, ParseLevelError>(Level.Info)), Pair("DEBUG", Result.Ok<Level, ParseLevelError>(Level.Debug)), Pair("TRACE", Result.Ok<Level, ParseLevelError>(Level.Trace)), Pair("asdf", Result.Err<Level, ParseLevelError>(ParseLevelError(Unit))))
         for ((s, expected) in tests) {
-            check(expected == s.parse())
+            check((expected).rustEquals(Level.fromStr(s)))
         }
     }
 

@@ -13,13 +13,13 @@ internal fun levelToken(variant: String): Token = Token.UnitVariant(name = "Leve
 
 internal fun levelBytesTokens(variant: List<UByte>): List<Token> = listOf(Token.Enum(name = "Level"), Token.Bytes(variant), Token.Unit)
 
-internal fun levelVariantTokens(variant: UInt): List<Token> = listOf(Token.Enum(name = "Level"), Token.u32(variant), Token.Unit)
+internal fun levelVariantTokens(variant: UInt): List<Token> = listOf(Token.Enum(name = "Level"), Token.U32(variant), Token.Unit)
 
 internal fun levelFilterToken(variant: String): Token = Token.UnitVariant(name = "LevelFilter", variant = variant)
 
 internal fun levelFilterBytesTokens(variant: List<UByte>): List<Token> = listOf(Token.Enum(name = "LevelFilter"), Token.Bytes(variant), Token.Unit)
 
-internal fun levelFilterVariantTokens(variant: UInt): List<Token> = listOf(Token.Enum(name = "LevelFilter"), Token.u32(variant), Token.Unit)
+internal fun levelFilterVariantTokens(variant: UInt): List<Token> = listOf(Token.Enum(name = "LevelFilter"), Token.U32(variant), Token.Unit)
 
 public class SerdeInlineTests {
     @kotlin.test.Test
