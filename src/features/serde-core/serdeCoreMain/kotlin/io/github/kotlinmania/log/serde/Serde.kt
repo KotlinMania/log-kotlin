@@ -64,7 +64,10 @@ public fun <D> deserializeLevel(deserializer: D): Result<Level, Error> where D :
         public open fun <A> visitEnum(value: A): Result<Level, Error> where A : EnumAccess {
             val (level, variant) = when (val tryResult = value.variantSeed(LevelIdentifier())) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<Level, Error>(tryResult.errValue()) }
             // Every variant is a unit variant.
-            when (val tryResult = variant.unitVariant()) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<Level, Error>(tryResult.errValue()) }
+            when (val tryResult = variant.unitVariant()) {
+                is Result.Ok -> tryResult.okValue()
+                is Result.Err -> return Result.Err<Level, Error>(tryResult.errValue())
+            }
             return Result.Ok<Level, Error>(level)
         }
     }
@@ -116,7 +119,10 @@ public fun <D> deserializeLevelFilter(deserializer: D): Result<LevelFilter, Erro
         public open fun <A> visitEnum(value: A): Result<LevelFilter, Error> where A : EnumAccess {
             val (levelFilter, variant) = when (val tryResult = value.variantSeed(LevelFilterIdentifier())) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<LevelFilter, Error>(tryResult.errValue()) }
             // Every variant is a unit variant.
-            when (val tryResult = variant.unitVariant()) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<LevelFilter, Error>(tryResult.errValue()) }
+            when (val tryResult = variant.unitVariant()) {
+                is Result.Ok -> tryResult.okValue()
+                is Result.Err -> return Result.Err<LevelFilter, Error>(tryResult.errValue())
+            }
             return Result.Ok<LevelFilter, Error>(levelFilter)
         }
     }

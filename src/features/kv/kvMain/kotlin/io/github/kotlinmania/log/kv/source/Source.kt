@@ -154,7 +154,10 @@ public fun <K, V> Pair<K, V>.count(): Int where K : ToKey, V : ToValue = 1
 
 public fun <S> List<S>.visit(visitor: VisitSource): Result<Unit, Error> where S : Source {
     for (source in this) {
-        when (val tryResult = source.visit(visitor)) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<Unit, Error>(tryResult.errValue()) }
+        when (val tryResult = source.visit(visitor)) {
+            is Result.Ok -> tryResult.okValue()
+            is Result.Err -> return Result.Err<Unit, Error>(tryResult.errValue())
+        }
     }
     return Result.Ok<Unit, Error>(Unit)
 }
@@ -183,7 +186,10 @@ public fun <S> List<S>.countFromSArrayn(n: Int = 0): Int where S : Source = ((th
 public fun <S> S?.visit(visitor: VisitSource): Result<Unit, Error> where S : Source {
     if (this != null) {
         val source = this!!
-        when (val tryResult = source.visit(visitor)) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<Unit, Error>(tryResult.errValue()) }
+        when (val tryResult = source.visit(visitor)) {
+            is Result.Ok -> tryResult.okValue()
+            is Result.Err -> return Result.Err<Unit, Error>(tryResult.errValue())
+        }
     }
     return Result.Ok<Unit, Error>(Unit)
 }

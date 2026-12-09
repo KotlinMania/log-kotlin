@@ -598,6 +598,7 @@ public class LogInlineTests {
     @kotlin.test.Test
     public fun testForeignImpl() {
         fun <T : Log> assertIsLog() {}
+
         // Assert these statements for all T: Log + ?Sized
         fun <T : Log> forall() {
             assertIsLog<T>()

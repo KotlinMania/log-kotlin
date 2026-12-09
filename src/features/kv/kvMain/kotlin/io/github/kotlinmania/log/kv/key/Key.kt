@@ -30,7 +30,7 @@ public open class Key(
     // NOTE: This may become `Cow<String>`
     public var key: String,
 ) : ToKey,
-        AsRef<String> {
+    AsRef<String> {
     public open fun clone(): Key = Key(key)
 
     override fun equals(other: Any?): Boolean {
