@@ -96,7 +96,7 @@ public class ValueInlineTests {
             check(v.toBorrowedStr() != null)
         }
         val shortLived = RustAllocString.from("short lived")
-        val v1 = Value.from(shortLived.asStr())
+        val v1 = Value.from((shortLived.asStr()).asStr())
         check(v1.toBorrowedStr() != null)
         for (v2 in unsigned().chain(signed()).chain(float()).chain(bool())) {
             check(v2.toBorrowedStr() == null)
@@ -188,7 +188,7 @@ private object TestVisitBorrowedStrScope {
     internal fun run() {
         val extract = Extract(null)
         val shortLived = RustAllocString.from("A short-lived string")
-        Value.from(shortLived.asStr()).visit(extract).unwrap()
+        Value.from((shortLived.asStr()).asStr()).visit(extract).unwrap()
         check("A short-lived string" == extract.value)
     }
 }
