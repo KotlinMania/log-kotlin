@@ -4,14 +4,14 @@ Based on AST analysis, here are the concrete next steps.
 
 ## Summary
 
-- **Files Present:** 9/9 (100.0%)
-- **Function parity:** 219/371 matched (target 319) — 59.0%
-- **Class/type parity:** 32/40 matched (target 62) — 80.0%
-- **Combined symbol parity:** 251/411 matched (target 381) — 61.1%
-- **Average inline-code cosine:** 0.08 (function body across 8 matched files)
-- **Average documentation cosine:** 0.60 (doc text across 8 matched files)
-- **Cheat-zeroed Files:** 6
-- **Critical Issues:** 9 files with <0.60 function similarity
+- **Files Present:** 2/9 (22.2%)
+- **Function parity:** 9/261 matched (target 24) — 3.4%
+- **Class/type parity:** 3/25 matched (target 3) — 12.0%
+- **Combined symbol parity:** 12/286 matched (target 27) — 4.2%
+- **Average inline-code cosine:** 0.13 (function body across 2 matched files)
+- **Average documentation cosine:** 0.69 (doc text across 2 matched files)
+- **Cheat-zeroed Files:** 1
+- **Critical Issues:** 2 files with <0.60 function similarity
 - **Needs Review:** 0 files with 0.60-0.84 function similarity
 - **Excellent:** 0 files with >=0.85 function similarity
 
@@ -29,113 +29,27 @@ No missing high-value files detected.
 
 Every matched file is listed below with function and type symbol parity.
 
-### 1. kv.error
+### 1. __private_api
 
-- **Target:** `kv.Error`
-- **Similarity:** 0.25
-- **Dependents:** 3
-- **Priority Score:** 3011007.5
-- **Functions:** 6/7 matched (target 8)
-- **Missing functions:** `from`
-- **Types:** 3/3 matched (target 7)
-- **Missing types:** _none_
-
-### 2. kv.value
-
-- **Target:** `kv.Value [ZERO]`
-- **Similarity:** 0.00
-- **Dependents:** 2
-- **Priority Score:** 2643910.0
-- **Functions:** 70/132 matched (target 101)
-- **Missing functions:** `null`, `fmt`, `serialize`, `stream`, `stream_ref`, `from`, `visit_null`, `visit_i64`, `visit_u128`, `visit_i128`, `visit_f64`, `visit_bool`, `visit_str`, `visit_char`, `visit_error`, `visit_borrowed_error`, `visit_any`, `visit_u64`, `visit_i64`, `visit_u128`, `visit_i128`, `visit_f64`, `visit_bool`, `visit_str`, `visit_borrowed_str`, `visit_char`, `visit_error`, `visit_borrowed_error`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `fmt`, `fmt`, `to_test_token`, `visit`, `is`, `to_token`, `unsigned`, `signed`, `float`, `bool`, `str`, `char`, `visit_any`, `visit_u64`, `visit_any`, `visit_borrowed_str`
-- **Types:** 6/7 matched (target 20)
-- **Missing types:** `InnerVisitValue`
-- **Tests:** 9/21 matched
-
-### 3. kv.source
-
-- **Target:** `kv.Source [ZERO]`
-- **Similarity:** 0.00
-- **Dependents:** 0
-- **Priority Score:** 436110.0
-- **Functions:** 13/56 matched (target 18)
-- **Missing functions:** `get`, `count`, `visit`, `get`, `count`, `visit`, `get`, `count`, `visit`, `get`, `count`, `visit_pair`, `visit_pair`, `visit_pair`, `visit_pair`, `visit`, `get`, `count`, `visit`, `get`, `count`, `visit`, `get`, `count`, `visit`, `get`, `count`, `visit_pair`, `visit`, `get`, `count`, `visit`, `get`, `count`, `count`, `get`, `source_is_object_safe`, `_check`, `visitor_is_object_safe`, `_check`, `count`, `visit`, `get`
-- **Types:** 5/5 matched (target 6)
-- **Missing types:** _none_
-- **Tests:** 2/11 matched
-- **Lint issues:** 1
-
-### 4. lib
-
-- **Target:** `log.Log [ZERO]`
-- **Similarity:** 0.00
-- **Dependents:** 0
-- **Priority Score:** 362510.0
-- **Functions:** 80/110 matched (target 93)
-- **Missing functions:** `load`, `store`, `eq`, `partial_cmp`, `fmt`, `eq`, `partial_cmp`, `fmt`, `max`, `get`, `fmt`, `module_path_static`, `file_static`, `default`, `new`, `default`, `enabled`, `log`, `flush`, `enabled`, `log`, `flush`, `set_logger_inner`, `fmt`, `fmt`, `test_static_max_level_debug`, `test_static_max_level_release`, `visit_pair`, `assert_is_log`, `forall`
-- **Types:** 10/15 matched
-- **Missing types:** `AtomicUsize`, `Err`, `MaybeStaticStr`, `KeyValues`, `TestVisitSource`
-- **Tests:** 23/28 matched
-- **Lint issues:** 1
-
-### 5. serde
-
-- **Target:** `log.Serde`
+- **Target:** `privateapi.PrivateApi`
 - **Similarity:** 0.26
 - **Dependents:** 0
-- **Priority Score:** 93907.4
-- **Functions:** 26/34 matched
-- **Missing functions:** `serialize`, `serialize`, `level_token`, `level_bytes_tokens`, `level_variant_tokens`, `level_filter_token`, `level_filter_bytes_tokens`, `level_filter_variant_tokens`
-- **Types:** 4/5 matched (target 7)
-- **Missing types:** `Value`
-- **Tests:** 10/16 matched
-
-### 6. kv.key
-
-- **Target:** `kv.Key`
-- **Similarity:** 0.15
-- **Dependents:** 0
-- **Priority Score:** 61908.5
-- **Functions:** 11/17 matched (target 15)
-- **Missing functions:** `to_key`, `to_key`, `to_key`, `stream`, `stream_ref`, `serialize`
-- **Types:** 2/2 matched (target 3)
+- **Priority Score:** 61807.4
+- **Functions:** 9/15 matched (target 9)
+- **Missing functions:** `capture_to_value`, `capture_debug`, `capture_display`, `capture_error`, `capture_sval`, `capture_serde`
+- **Types:** 3/3 matched
 - **Missing types:** _none_
-- **Tests:** 2/2 matched
 
-### 7. __private_api
+### 2. macros
 
-- **Target:** `log.PrivateApi [ZERO]`
-- **Similarity:** 0.00
-- **Dependents:** 0
-- **Priority Score:** 31810.0
-- **Functions:** 13/15 matched (target 17)
-- **Missing functions:** `capture_sval`, `capture_serde`
-- **Types:** 2/3 matched (target 4)
-- **Missing types:** `Value`
-
-### 8. kv.mod
-
-- **Target:** `kv.Kv [STUB]`
+- **Target:** `Macros [ZERO]`
 - **Similarity:** 0.00
 - **Dependents:** 0
 - **Priority Score:** 10.0
-- **Functions:** 0/0 matched
+- **Functions:** 0/0 matched (target 15)
 - **Missing functions:** _none_
 - **Types:** 0/0 matched
 - **Missing types:** _none_
-- **Lint issues:** 6
-
-### 9. macros
-
-- **Target:** `log.Macros [ZERO]`
-- **Similarity:** 0.00
-- **Dependents:** 0
-- **Priority Score:** 10.0
-- **Functions:** 0/0 matched (target 33)
-- **Missing functions:** _none_
-- **Types:** 0/0 matched
-- **Missing types:** _none_
-- **Lint issues:** 1
 
 ## Success Criteria
 
@@ -145,4 +59,18 @@ For each file to be considered "complete":
 - All tests ported
 - Documentation ported
 - port-lint header present
+
+## Reexport / Wiring Modules
+
+These files match `reexport_modules` patterns in `.ast_distance_config.json`. They are filtered out of
+normal priority and missing-file ladders because they are wiring
+modules, not direct logic ports. Consult them for call-site routing;
+do not treat them as the next implementation target by default.
+
+### Missing
+
+| Source | Expected target | Deps | Source path | Expected path |
+|--------|-----------------|------|-------------|---------------|
+| `kv.mod` | `kv.Mod` | 0 | `kv/mod.rs` | `kv/Mod.kt` |
+| `lib` | `Lib` | 0 | `lib.rs` | `Lib.kt` |
 
